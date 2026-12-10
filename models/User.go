@@ -16,6 +16,8 @@ type User struct {
 	Mail         string `gorm:"type:varchar(50)" json:"mail"`                                                                       // 邮箱
 	ReferralCode string `gorm:"type:varchar(10)" json:"referralCode"`                                                               // 推荐码
 	Token        string `gorm:"type:varchar(32)" json:"token"`
+	// MustChangePassword 为 true 时（初始默认账号），改密前只许访问改密/退出/自身信息接口
+	MustChangePassword bool `gorm:"default:false" json:"mustChangePassword"`
 
 	UserId uint `gorm:"-"  json:"userId"`
 }

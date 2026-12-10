@@ -1,11 +1,11 @@
 package system
 
 import (
-	"sun-panel/api/api_v1/common/apiData/systemApiStructs"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/middleware"
-	"sun-panel/global"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiData/systemApiStructs"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/middleware"
+	"wangshu/global"
+	"wangshu/models"
 	"time"
 
 	"github.com/gin-gonic/gin"

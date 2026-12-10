@@ -1,8 +1,8 @@
 package system
 
 import (
-	"sun-panel/api/api_v1"
-	"sun-panel/api/api_v1/middleware"
+	"wangshu/api/api_v1"
+	"wangshu/api/api_v1/middleware"
 
 	"github.com/gin-gonic/gin"
 )

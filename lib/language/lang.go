@@ -3,8 +3,8 @@ package language
 import (
 	"os"
 	"strings"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/iniConfig"
+	"wangshu/lib/cmn"
+	"wangshu/lib/iniConfig"
 )
 
 type LangStructObj struct {

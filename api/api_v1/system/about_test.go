@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"wangshu/global"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/models"
 	"testing"
 
 	"github.com/gin-gonic/gin"
@@ -102,8 +102,8 @@ func TestAboutGetReturnsRuntimeDetails(t *testing.T) {
 	aboutAPI := About{}
 	r.POST("/about", aboutAPI.Get)
 
-	t.Setenv("ANGE_RUNTIME_ENV", "openwrt")
-	t.Setenv("ANGE_OS_RELEASE", "25.12.5")
+	t.Setenv("WANGSHU_RUNTIME_ENV", "openwrt")
+	t.Setenv("WANGSHU_OS_RELEASE", "25.12.5")
 	w := httptest.NewRecorder()
 	r.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/about", nil))
 
@@ -122,7 +122,7 @@ func TestAboutGetReturnsRuntimeDetails(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil || resp.Code != 0 {
 		t.Fatalf("unexpected /about response: %s", w.Body.String())
 	}
-	if resp.Data.AppName != "AnGe-Panel" || resp.Data.RuntimeEnv != "openwrt" || resp.Data.OSRelease != "25.12.5" || resp.Data.ArchLabel == "" {
+	if resp.Data.AppName != "望舒 Wangshu" || resp.Data.RuntimeEnv != "openwrt" || resp.Data.OSRelease != "25.12.5" || resp.Data.ArchLabel == "" {
 		t.Fatalf("unexpected about data: %+v", resp.Data)
 	}
 }

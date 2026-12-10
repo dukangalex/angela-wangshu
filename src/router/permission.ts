@@ -12,6 +12,6 @@ export function setupPageGuard(router: Router) {
   })
 
   router.afterEach(() => {
-    document.title = 'AnGe-Panel'
+    document.title = '望舒 Wangshu'
   })
 }

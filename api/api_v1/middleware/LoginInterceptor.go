@@ -3,9 +3,9 @@ package middleware
 import (
 	"strconv"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/global"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/global"
+	"wangshu/models"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -33,6 +33,26 @@ func ParseSessionValue(raw string, _ time.Time) (bToken string, rawToKeep string
 		return parts[2], raw, true
 	}
 	return raw, raw, true
+}
+
+// mustChangePasswordAllowedPaths 初始账号改密前唯一可访问的接口（改密、退出、自身信息）。
+var mustChangePasswordAllowedPaths = map[string]bool{
+	"/api/user/updatePassword": true,
+	"/api/logout":              true,
+	"/api/user/getInfo":        true,
+}
+
+// blockIfMustChangePassword 初始默认账号未改密时拦截其余接口，返回 true 表示已拦截。
+func blockIfMustChangePassword(c *gin.Context, userInfo models.User) bool {
+	if !userInfo.MustChangePassword {
+		return false
+	}
+	if mustChangePasswordAllowedPaths[c.Request.URL.Path] {
+		return false
+	}
+	apiReturn.ErrorByCode(c, 1008)
+	c.Abort()
+	return true
 }
 
 func LoginInterceptor(c *gin.Context) {
@@ -66,6 +86,9 @@ func LoginInterceptor(c *gin.Context) {
 			c.Abort()
 			return
 		}
+		if blockIfMustChangePassword(c, userInfo) {
+			return
+		}
 		c.Set("userInfo", userInfo)
 		return
 	}
@@ -83,6 +106,9 @@ func LoginInterceptor(c *gin.Context) {
 		c.Abort()
 		return
 	} else {
+		if blockIfMustChangePassword(c, info) {
+			return
+		}
 		// 通过 设置当前用户信息并保持会话缓存长期有效
 		info.Password = ""
 		global.UserToken.SetDefault(info.Token, info)

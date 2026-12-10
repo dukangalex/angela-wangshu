@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"sun-panel/lib/cmn"
+	"wangshu/lib/cmn"
 )
 
 // copyFile 使用同目录临时文件 + Sync + 原子重命名拷贝文件，避免中途失败留下半截损坏的目标文件

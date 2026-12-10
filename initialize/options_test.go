@@ -4,7 +4,7 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
-	"sun-panel/global"
+	"wangshu/global"
 	"testing"
 )
 
@@ -111,7 +111,7 @@ func TestApplyRuntimeOptionsDataDirSwitch(t *testing.T) {
 	})
 
 	targetDataDir := filepath.Join(t.TempDir(), "custom-data")
-	t.Setenv("ANGE_LOG_FILE", "false")
+	t.Setenv("WANGSHU_LOG_FILE", "false")
 
 	if err := ApplyRuntimeOptions(RuntimeOptions{
 		DataDir: targetDataDir,
@@ -131,7 +131,7 @@ func TestApplyRuntimeOptionsDataDirSwitch(t *testing.T) {
 		t.Fatalf("expected cwd switched to %q, got %q", realTarget, realCur)
 	}
 	if global.LogToFile {
-		t.Fatalf("expected ANGE_LOG_FILE=false to disable file logging")
+		t.Fatalf("expected WANGSHU_LOG_FILE=false to disable file logging")
 	}
 	if global.ListenPort != "13005" || global.ListenHost != "127.0.0.1" {
 		t.Fatalf("unexpected listen overrides: host=%q port=%q", global.ListenHost, global.ListenPort)

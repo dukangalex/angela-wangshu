@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 import { NConfigProvider } from 'naive-ui'
 import { GlobalTooltip, NaiveProvider } from '@/components/common'
+import MustChangePasswordGuard from '@/components/common/MustChangePasswordGuard/index.vue'
 import { useTheme } from '@/hooks/useTheme'
 import { useLanguage } from '@/hooks/useLanguage'
 import { installFloatingDismissGuard } from '@/utils/floatingDismissGuard'
@@ -32,6 +33,7 @@ onBeforeUnmount(() => {
     <NaiveProvider>
       <RouterView />
       <GlobalTooltip />
+      <MustChangePasswordGuard />
     </NaiveProvider>
   </NConfigProvider>
 </template>

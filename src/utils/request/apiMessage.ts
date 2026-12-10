@@ -114,7 +114,9 @@ export function apiRespErrMsg(res: Response): boolean {
     return false
 
   res.msg = localizedByCode
-  message.error(localizedByCode)
+  // 1008 初始账号强制改密：由不可关闭的改密框统一说明，不逐条弹错误提示
+  if (res.code !== 1008)
+    message.error(localizedByCode)
   markApiErrorNotified(res)
   return true
 }

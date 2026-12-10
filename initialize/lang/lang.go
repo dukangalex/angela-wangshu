@@ -2,9 +2,9 @@ package lang
 
 import (
 	"os"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/language"
+	"wangshu/global"
+	"wangshu/lib/cmn"
+	"wangshu/lib/language"
 )
 
 func LangInit(lang string) {

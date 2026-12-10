@@ -99,7 +99,7 @@ function readLocalPanelRadius(): LocalRadiusSnapshot {
   }
 }
 
-function isCandidateAnGePanelPage(): boolean {
+function isCandidateWangshuPage(): boolean {
   if (document.querySelector('meta[name="ange-panel-app"]'))
     return true
   if (document.getElementById('app') && readLegacyLocalAuth() !== null)
@@ -128,10 +128,10 @@ function isExtensionContextValid(): boolean {
   }
 }
 
-const CONTENT_BRIDGE_GUARD = '__ANGE_PANEL_CONTENT_BRIDGE_ACTIVE__'
+const CONTENT_BRIDGE_GUARD = '__WANGSHU_CONTENT_BRIDGE_ACTIVE__'
 
 function initBridge(): void {
-  if (!isCandidateAnGePanelPage() || !isExtensionContextValid())
+  if (!isCandidateWangshuPage() || !isExtensionContextValid())
     return
   const win = window as unknown as Record<string, unknown>
   if (win[CONTENT_BRIDGE_GUARD])
@@ -207,7 +207,7 @@ function initBridge(): void {
     if (!data || typeof data !== 'object' || data.channel !== BRIDGE_CHANNEL)
       return
 
-    if (data.type === 'ANGE_PANEL_STATUS_PING') {
+    if (data.type === 'WANGSHU_STATUS_PING') {
       const requestId = typeof data.requestId === 'string' ? data.requestId : ''
       safeSendRuntimeMessage<{ ok?: boolean; session?: { origin?: string; username?: string } | null }>(
         { type: 'GET_STATE' },
@@ -217,7 +217,7 @@ function initBridge(): void {
           const session = resp?.session || null
           const connectedOrigin = session?.origin || ''
           postToPage({
-            type: 'ANGE_EXT_STATUS_PONG',
+            type: 'WANGSHU_EXT_STATUS_PONG',
             requestId,
             installed: true,
             version: getExtensionVersion(),
@@ -231,7 +231,7 @@ function initBridge(): void {
       return
     }
 
-    if (data.type === 'ANGE_PANEL_CONNECT_REQUEST') {
+    if (data.type === 'WANGSHU_CONNECT_REQUEST') {
       const requestId = typeof data.requestId === 'string' ? data.requestId : ''
       const auth = readLegacyLocalAuth()
       const token = (typeof data.token === 'string' && data.token.trim()) ? data.token.trim() : (auth?.token || '')
@@ -241,7 +241,7 @@ function initBridge(): void {
 
       if (!token) {
         postToPage({
-          type: 'ANGE_EXT_CONNECT_RESULT',
+          type: 'WANGSHU_EXT_CONNECT_RESULT',
           requestId,
           ok: false,
           version: getExtensionVersion(),
@@ -274,7 +274,7 @@ function initBridge(): void {
         (resp, runtimeError) => {
           if (runtimeError) {
             postToPage({
-              type: 'ANGE_EXT_CONNECT_RESULT',
+              type: 'WANGSHU_EXT_CONNECT_RESULT',
               requestId,
               ok: false,
               version: getExtensionVersion(),
@@ -284,7 +284,7 @@ function initBridge(): void {
           }
           const ok = Boolean(resp?.connected)
           postToPage({
-            type: 'ANGE_EXT_CONNECT_RESULT',
+            type: 'WANGSHU_EXT_CONNECT_RESULT',
             requestId,
             ok,
             version: getExtensionVersion(),
@@ -299,7 +299,7 @@ function initBridge(): void {
       return
     }
 
-    if (data.type === 'ANGE_PANEL_SESSION' && typeof data.token === 'string' && data.token.trim()) {
+    if (data.type === 'WANGSHU_SESSION' && typeof data.token === 'string' && data.token.trim()) {
       const auth = readLegacyLocalAuth()
       const appSetting = readLocalAppSetting()
       const radiusSetting = readLocalPanelRadius()
@@ -323,7 +323,7 @@ function initBridge(): void {
             return
           if (resp?.connected) {
             postToPage({
-              type: 'ANGE_EXT_CONNECTED',
+              type: 'WANGSHU_EXT_CONNECTED',
               isNewConnection: Boolean(resp.isNewConnection),
               switched: Boolean(resp.switched),
             })
@@ -333,7 +333,7 @@ function initBridge(): void {
       return
     }
 
-    if (data.type === 'ANGE_PANEL_SETTINGS') {
+    if (data.type === 'WANGSHU_SETTINGS') {
       safeSendRuntimeMessage({
         type: 'PANEL_SETTINGS_SYNC',
         origin: window.location.origin,
@@ -346,7 +346,7 @@ function initBridge(): void {
       return
     }
 
-    if (data.type === 'ANGE_PANEL_LOGOUT') {
+    if (data.type === 'WANGSHU_LOGOUT') {
       safeSendRuntimeMessage({
         type: 'SESSION_LOGOUT',
         origin: window.location.origin,
@@ -365,7 +365,7 @@ function initBridge(): void {
       if (!msg || typeof msg !== 'object')
         return false
 
-      if (msg.type === 'ANGE_SW_PROBE') {
+      if (msg.type === 'WANGSHU_SW_PROBE') {
         const auth = readLegacyLocalAuth()
         const app = readLocalAppSetting()
         const radius = readLocalPanelRadius()
@@ -394,18 +394,18 @@ function initBridge(): void {
         return false
       }
 
-      if (msg.type === 'ANGE_SW_PAIRED_ACK') {
+      if (msg.type === 'WANGSHU_SW_PAIRED_ACK') {
         postToPage({
-          type: 'ANGE_EXT_CONNECTED',
+          type: 'WANGSHU_EXT_CONNECTED',
           isNewConnection: Boolean(msg.isNewConnection),
           switched: Boolean(msg.switched),
         })
         return false
       }
 
-      if (msg.type === 'ANGE_SW_DATA_UPDATED') {
+      if (msg.type === 'WANGSHU_SW_DATA_UPDATED') {
         postToPage({
-          type: 'ANGE_EXT_DATA_UPDATED',
+          type: 'WANGSHU_EXT_DATA_UPDATED',
           action: msg.action,
           count: msg.count,
         })
@@ -420,10 +420,10 @@ function initBridge(): void {
     return
   }
 
-  postToPage({ type: 'ANGE_EXT_READY', version: getExtensionVersion() })
-  postToPage({ type: 'ANGE_EXT_PROBE' })
+  postToPage({ type: 'WANGSHU_EXT_READY', version: getExtensionVersion() })
+  postToPage({ type: 'WANGSHU_EXT_PROBE' })
 
-  // 兼容尚未升级的老版 AnGe-Panel
+  // 兼容尚未升级的老版 Wangshu
   const legacyAuth = readLegacyLocalAuth()
   if (legacyAuth && !document.querySelector('script[src*="extension-bridge.js"]')) {
     const appSetting = readLocalAppSetting()

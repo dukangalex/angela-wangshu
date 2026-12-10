@@ -18,12 +18,12 @@ import (
 	"regexp"
 	"sort"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/siteFavicon"
-	"sun-panel/models"
-	"sun-panel/models/datatype"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/lib/siteFavicon"
+	"wangshu/models"
+	"wangshu/models/datatype"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -32,7 +32,8 @@ import (
 )
 
 const (
-	backupFormatTag                    = "ange-panel-backup"
+	backupFormatTag                    = "wangshu-backup"
+	legacyBackupFormatTag              = "ange-panel-backup" // 旧版备份格式标识，导入时兼容识别
 	backupManifestVersion              = 2
 	maxBackupZipUploadBytes            = 256 * 1024 * 1024 // 最大 256MB 压缩包上传
 	maxBackupZipTotalUncompressedBytes = 384 * 1024 * 1024 // 最大 384MB 解压总大小
@@ -1134,7 +1135,7 @@ func (a *ItemIcon) ExportBackupZip(c *gin.Context) {
 	}
 
 	// 4. 写入临时 ZIP 文件并流式返回，避免大壁纸备份占用过高内存
-	tmpFile, err := os.CreateTemp("", "ange-panel-backup-*.zip")
+	tmpFile, err := os.CreateTemp("", "wangshu-backup-*.zip")
 	if err != nil {
 		apiReturn.Error(c, "Failed to create backup archive")
 		return
@@ -1211,7 +1212,7 @@ func (a *ItemIcon) ExportBackupZip(c *gin.Context) {
 		return
 	}
 
-	downloadName := fmt.Sprintf("AnGePanel-Backup-%s.zip", now.Format("200601021504"))
+	downloadName := fmt.Sprintf("Wangshu-Backup-%s.zip", now.Format("200601021504"))
 	c.Header("Content-Type", "application/zip")
 	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, downloadName))
 	c.Header("Content-Length", fmt.Sprintf("%d", stat.Size()))
@@ -1328,7 +1329,7 @@ func (a *ItemIcon) ImportBackupZip(c *gin.Context) {
 	}
 
 	// 将上传 ZIP 暂存至临时文件，避免整包驻留内存
-	tmpFile, err := os.CreateTemp("", "ange-panel-import-*.zip")
+	tmpFile, err := os.CreateTemp("", "wangshu-import-*.zip")
 	if err != nil {
 		apiReturn.Error(c, "Failed to store uploaded archive")
 		return
@@ -1442,7 +1443,7 @@ func (a *ItemIcon) ImportBackupZip(c *gin.Context) {
 		apiReturn.ErrorParamFomat(c, "Invalid backup configuration JSON")
 		return
 	}
-	if strings.TrimSpace(manifest.Format) != backupFormatTag && strings.TrimSpace(manifest.AppName) == "" {
+	if f := strings.TrimSpace(manifest.Format); f != backupFormatTag && f != legacyBackupFormatTag && strings.TrimSpace(manifest.AppName) == "" {
 		apiReturn.ErrorParamFomat(c, "Unrecognized backup configuration format")
 		return
 	}

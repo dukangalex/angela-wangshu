@@ -1,8 +1,8 @@
 package panelApiStructs
 
 import (
-	"sun-panel/api/api_v1/common/apiData/commonApiStructs"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiData/commonApiStructs"
+	"wangshu/models"
 )
 
 type ItemIconEditRequest struct {

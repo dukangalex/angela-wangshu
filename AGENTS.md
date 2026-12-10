@@ -1,97 +1,54 @@
 # AGENTS.md
 
-## Project Shape
+## 项目是什么
 
-AnGe-Panel is a single-repository Go + Vue application.
+望舒（Wangshu）是自托管的网站导航与网页收藏面板：Go 后端（Gin + Gorm，SQLite 默认、MySQL 可选）+ Vue 3 前端，单二进制内嵌前端产物，配套 Chrome / Edge 浏览器扩展（`browser-extension/`，Manifest V3）。支持 Docker、Linux 原生、OpenWrt 三种部署形态。
 
-- Backend: Go module `sun-panel`, Gin, Gorm, SQLite/MySQL, sources at the repository root (`main.go`, `api/`, `router/`, `initialize/`, `models/`, `lib/`, `global/`, `structs/`).
-- Frontend: Vue 3 + Vite + TypeScript + Pinia + Naive UI under `src/`.
-- Built frontend output is served by the backend from `./web` at runtime. The committed `dist/` bundle is used by Docker and release packaging.
-- Runtime mutable data lives in `conf/`, `database/`, `uploads/`, and `runtime/`; Docker maps these to `/data`.
+本项目是开源项目的二次开发，来源与致谢见 README「致谢」与 NOTICE；许可证 MIT（见 LICENSE），保留原文。
 
-## Important Compatibility Constraints
+## 构建命令
 
-- Keep the Go module path as `sun-panel` unless doing a full repository-wide migration. Many imports and linker flags depend on it.
-- Expect historical `Sun-Panel` naming in code, scripts, and UI metadata. Do not rename broadly unless the task explicitly calls for a branding migration.
-- The current active project layout has the Go backend at the repository root. Some legacy scripts/workflows still reference `service/`; treat those references as stale unless you are intentionally fixing release automation.
-- Do not remove or casually regenerate committed seed/runtime assets:
-  - `seed/database/database.db`
-  - `seed/uploads/**`
-  - `dist/**`
-  - executable `ange-panel`
-- Do not overwrite user data paths (`database/`, `uploads/`, `conf/conf.ini`, `runtime/`) during development or migration work.
-- `conf/conf.example.ini` is the source template for generated config; keep it in sync when adding config keys.
+前端（仓库根目录，pnpm）：
 
-## Build And Verification Commands
+```bash
+pnpm install
+pnpm run build-only   # 产物输出到 dist/，随仓库提交并被后端内嵌
+pnpm run type-check
+```
 
-Use the narrowest command that proves the change.
+后端（Go 1.22+，module 名 `wangshu`）：
 
-- Frontend install/type checks may be run with `pnpm install` and `pnpm run type-check`; frontend dev/build commands are intentionally blocked because the legacy `src/` styles do not match the current 3005 release UI.
-- Frontend type check only: `pnpm run type-check`.
-- Frontend lint: `pnpm run lint`.
-- Backend compile: `go build ./main.go`.
-- Backend package checks: `go test ./...` if tests exist or backend behavior changed.
-- Docker image build expects `dist/` to already contain the frontend bundle: `docker build .`.
+```bash
+go build -o wangshu ./main.go
+go test ./...
+```
 
-Notes:
+浏览器扩展（`browser-extension/`）：
 
-- The frontend package manager is pnpm; avoid introducing new npm/yarn lockfile churn.
-- `pnpm run build`, `pnpm run build:frontend`, `pnpm run build-only`, and `pnpm run dev` are blocked on purpose so the old Vite frontend cannot overwrite the current 3005 bundle.
-- `add-frontend-version.js` mutates `.env` by updating `VITE_APP_VERSION`; be aware of that expected side effect.
+```bash
+pnpm install
+pnpm type-check
+pnpm test
+pnpm pack:zip         # 产物 wangshu-extension.zip 同步到 public/ 与 dist/
+```
 
-## Runtime Behavior
+注意：`dist/` 是提交进仓库的前端产物，Docker 与 Release 打包直接用它。改了 `src/` 必须重建 `dist/` 并一并提交；改了扩展源码要重新 `pack:zip`。
 
-- Backend startup is `initialize.InitApp()` then `router.InitRouters(":" + http_port)`.
-- Default backend port comes from `[base] http_port` in `conf/conf.ini`/`conf.example.ini`, currently `3005`.
-- Local development should use one visible port by default: the Go backend port from `conf/conf.ini` (currently `3005` in this workspace).
-- Do not start the Vite dev server unless the user explicitly asks for frontend HMR.
-- In this workspace, the current correct 3005 frontend styling is the backend-served `dist/` bundle. The checked-in `src/` frontend can produce an older-looking UI if rebuilt directly.
-- Do not overwrite the current `dist/` bundle with `vite build`/`pnpm run build`. The package scripts intentionally block Vite dev/build; do not re-enable them unless the legacy frontend source/style mismatch has been resolved and the user explicitly asks for a source rebuild workflow.
-- For urgent frontend fixes that must appear on 3005 while preserving the current visual style, patch the backend-served `dist/assets/**` file that `dist/index.html` actually references, then verify through port `3005`.
-- After code changes, the working result must be visible through the backend-served app on port `3005`. Do not consider frontend work complete if it only works on a Vite development port.
-- Keep backend-served frontend files cache-safe: `index.html`, `/assets/**`, `/custom/**`, and service-worker kill-switch files must not allow stale browser/PWA cache to keep an old 3005 UI alive after deployment.
-- Vite dev server config exists only for deliberate frontend rebuild work. Because it creates a second origin with separate browser storage, it can look different from the backend-served app.
-- Backend serves static frontend files from `./web` and uploaded files from `[base] source_path`, currently `./uploads`.
-- SQLite is the default database. If the database file is absent, startup may seed from `seed/database/database.db`.
-- Startup also seeds uploads from `seed/uploads` when `uploads/` is missing or effectively empty.
+## 目录要点
 
-## API And Backend Conventions
+- 后端源码在仓库根：`main.go`、`api/`（接口处理）、`router/`（路由注册）、`initialize/`（启动与运行时参数）、`models/`、`lib/`、`global/`、`structs/`。
+- 前端在 `src/`（Vue 3 + Vite + TypeScript + Pinia + Naive UI），`public/` 为静态资源，构建产物 `dist/`。
+- 运行时数据：`conf/`、`database/`、`uploads/`、`runtime/`；Docker 映射到 `/data`。`seed/` 是首次启动种子（数据库与预置素材），改动需谨慎。
+- 部署：`Dockerfile`、`docker-compose.yml`、`scripts/install-linux.sh`、`scripts/install-openwrt.sh`、`deploy/`（systemd 单元、OpenWrt ipk 与 LuCI）。
+- 发版：`.github/workflows/release.yml`（`v*` 标签，多架构二进制 + ipk + SHA256SUMS）、`extension-release.yml`（`ext-v*` 标签）、`docker-publish.yml`（ghcr 镜像）。版本号在 `assets/version`，更新日志写 `UPDATELOG.md`（`## vX.Y` 分节，Release 说明与站内更新提示都读它）。
+- 环境变量统一 `WANGSHU_*` 前缀（旧名 `ANGE_*` 兼容读取、新名优先，见 `lib/cmn` 的 `GetenvFirst`）。
 
-- API routes are mounted under `/api`.
-- Add backend endpoints by updating both the router package (`router/system`, `router/panel`, or `router/openness`) and the handler package (`api/api_v1/...`).
-- Use the shared response helpers in `api/api_v1/common/apiReturn`; frontend expects JSON shaped like `{ code, msg, data? }`.
-- Success code is `0`. Existing frontend auth/error behavior depends on codes such as `1000`, `1001`, and `1005`.
-- Reuse middleware in `api/api_v1/middleware` for login/admin/public-mode access checks.
-- Gorm uses singular table names. New persistent models must be added to `initialize/database/connect.go` `AutoMigrate`.
-- Keep JSON field names compatible with existing TypeScript typings in `src/typings`.
+## 改动纪律
 
-## Frontend Conventions
-
-- Use Vue 3 Composition API and existing project patterns.
-- Use `@/` imports for `src/`.
-- Add API wrappers under `src/api/**`; use `get`/`post` from `@/utils/request`.
-- Request headers automatically include `token` and `lang`; do not duplicate that per call.
-- Hard constraint: do not use browser `alert`, `confirm`, or `prompt` dialogs. Use the project's Naive UI message, notification, dialog, or modal patterns instead.
-- Keep Pinia stores under `src/store/modules/**` and follow the existing `helper.ts` persistence pattern where relevant.
-- Routing currently uses hash history (`createWebHashHistory`); do not switch history mode without backend/static serving changes.
-- UI uses Naive UI, Tailwind utility classes, Iconify/local SVG icons, and existing components in `src/components`.
-- Maintain i18n strings in both `src/locales/zh-CN.json` and `src/locales/en-US.json` for user-visible frontend text.
-- Backend language strings live in `lang/zh-cn.ini` and `lang/en-us.ini`.
-
-## Deployment Constraints
-
-- Dockerfile builds the Go binary in the repository root and copies committed `dist/` into `/app/web`.
-- Docker entrypoint initializes `/data/{conf,database,uploads,runtime}` and symlinks `/app/{conf,database,uploads,runtime}` to those persistent paths.
-- GitHub release workflow verifies `dist/index.html`, copies `dist/*` to `web/`, builds `ange-panel`, and packages `conf/` plus `web/`.
-- Docker deployment defaults to port `3005` and persists `/data/{conf,database,uploads,runtime}` for lossless upgrades.
-- When a release version needs to change, increment the second decimal directly in order, for example `1.01` to `1.02` to `1.03`; do not create patch-style versions such as `1.00.1`.
-
-## Change Discipline
-
-- Prefer small, targeted changes that match existing naming and directory boundaries.
-- Minimize every code change to the specific bug or request. Do not change unrelated UI styling, spacing, layout, behavior, versioning, release assets, or documentation while fixing a narrow issue.
-- When a request names one exact UI property, change only that property. For example, if the request is to brighten button text in dark mode, do not change the button background, border, spacing, classes, markup structure, hover behavior, or other visual styling unless the user explicitly asks.
-- Preserve backward compatibility for existing config files, database rows, uploaded file paths, and API response shapes.
-- Before changing schema or seed behavior, consider both fresh installs and existing installations.
-- Avoid broad formatting-only rewrites; the codebase contains mixed historical style and comments.
-- Do not commit secrets, local database contents, generated logs, or local runtime uploads.
+- 不引入遥测、统计与任何推广/返利链接；应用内与文档都不许有。
+- 第三方项目名只出现在 README 致谢、NOTICE 与许可证法定署名中，正文不提。
+- 安全默认值不放松：首登强制改密、防爆破限流、SSRF 防护、安全响应头、热升级的域名白名单与校验和、自动升级默认关——改动这些先想清威胁模型。
+- 在线图标搜索（igoutu / Iconify）是设计内的外发：设置里明示、可关，不新增其他外发。
+- 保持深浅双主题与跟随系统；界面改动兼顾美观与实用，两头都验。
+- 不提交密钥、本地数据库、运行日志与用户上传内容。
+- 改动尽量小而准，不顺手重排无关代码；行为变更补测试，`go test ./...` 与前端 type-check 全绿再交付。

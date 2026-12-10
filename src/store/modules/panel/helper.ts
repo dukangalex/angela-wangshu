@@ -10,7 +10,7 @@ import {
 } from '@/utils/surfaceAppearance'
 
 const LOCAL_NAME = 'panelStorage'
-export const DEFAULT_LOGO_TEXT = 'AnGe-Panel'
+export const DEFAULT_LOGO_TEXT = '望舒 Wangshu'
 export const DEFAULT_BG_MASK_LIGHT = 0.1
 export const DEFAULT_BG_MASK_DARK = 0.6
 export const DEFAULT_HERO_TITLE_SIZE_PX = 28

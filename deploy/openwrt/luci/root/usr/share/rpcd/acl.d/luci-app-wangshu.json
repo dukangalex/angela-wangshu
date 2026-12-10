@@ -1,0 +1,14 @@
+{
+	"luci-app-wangshu": {
+		"description": "Grant UCI and procd service status access for Wangshu",
+		"read": {
+			"ubus": {
+				"service": [ "list" ]
+			},
+			"uci": [ "wangshu" ]
+		},
+		"write": {
+			"uci": [ "wangshu" ]
+		}
+	}
+}

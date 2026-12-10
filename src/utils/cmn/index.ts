@@ -298,7 +298,7 @@ export function noticeCreate(info: Notice.NoticeInfo) {
   n = notification.create(option)
 }
 
-export const FIXED_APP_TITLE = 'AnGe-Panel'
+export const FIXED_APP_TITLE = '望舒 Wangshu'
 
 export function setTitle(_title?: string) {
   document.title = FIXED_APP_TITLE
@@ -709,7 +709,7 @@ export function capitalizeFirst(text: string): string {
 /**
  * 从 URL 中解析主域名与子域名前缀（均为小写）：
  * - antigravity.google.com -> { prefix: 'antigravity', domain: 'google' }
- * - https://ai.opendoor.cn -> { prefix: 'ai', domain: 'opendoor' }
+ * - https://ai.example.com -> { prefix: 'ai', domain: 'example' }
  * - www.baidu.com -> { prefix: '', domain: 'baidu' }
  * - www.antigravity.google.com -> { prefix: 'antigravity', domain: 'google' }
  */

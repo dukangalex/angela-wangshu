@@ -1,10 +1,10 @@
 package global
 
 import (
-	"sun-panel/lib/queue"
-	"sun-panel/lib/queue/queueMemory"
-	"sun-panel/lib/queue/queueRedis"
-	"sun-panel/structs"
+	"wangshu/lib/queue"
+	"wangshu/lib/queue/queueMemory"
+	"wangshu/lib/queue/queueRedis"
+	"wangshu/structs"
 )
 
 // 缓存驱动

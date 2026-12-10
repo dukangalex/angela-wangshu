@@ -1,4 +1,4 @@
-module sun-panel
+module wangshu
 
 go 1.22
 

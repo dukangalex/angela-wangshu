@@ -6,10 +6,10 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/global"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/models"
 
 	"github.com/gin-gonic/gin"
 )

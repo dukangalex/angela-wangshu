@@ -1,11 +1,11 @@
 package middleware
 
 import (
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/models"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -31,6 +31,9 @@ func PublicModeInterceptor(c *gin.Context) {
 			// 直接返回缓存的用户信息
 			if userInfo, success := global.UserToken.Get(token); success {
 				if userInfo.Status == 1 {
+					if blockIfMustChangePassword(c, userInfo) {
+						return
+					}
 					c.Set("userInfo", userInfo)
 					return
 				}
@@ -40,6 +43,9 @@ func PublicModeInterceptor(c *gin.Context) {
 				mUser := models.User{}
 				// 去库中查询是否存在该用户
 				if info, err := mUser.GetUserInfoByToken(token); err == nil && info.Token != "" && info.ID != 0 && info.Status == 1 {
+					if blockIfMustChangePassword(c, info) {
+						return
+					}
 					info.Password = ""
 					// 通过 设置当前用户信息
 					global.UserToken.SetDefault(info.Token, info)

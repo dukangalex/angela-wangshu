@@ -1,8 +1,8 @@
 package systemSettingCache
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
+	"wangshu/global"
+	"wangshu/lib/cmn/systemSetting"
 	"time"
 )
 

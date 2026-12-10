@@ -1,8 +1,8 @@
 package mail
 
 import (
-	"sun-panel/global"
-	"sun-panel/models"
+	"wangshu/global"
+	"wangshu/models"
 
 	"gopkg.in/gomail.v2"
 )

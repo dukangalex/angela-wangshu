@@ -2,8 +2,8 @@ package global
 
 import (
 	"strings"
-	"sun-panel/lib/cache"
-	"sun-panel/structs"
+	"wangshu/lib/cache"
+	"wangshu/structs"
 	"time"
 )
 

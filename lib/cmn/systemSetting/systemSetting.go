@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
-	"sun-panel/lib/cache"
-	"sun-panel/models"
+	"wangshu/lib/cache"
+	"wangshu/models"
 
 	"gorm.io/gorm"
 )

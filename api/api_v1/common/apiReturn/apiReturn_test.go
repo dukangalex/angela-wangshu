@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
-	"sun-panel/global"
+	"wangshu/global"
 	"testing"
 
 	"github.com/gin-gonic/gin"

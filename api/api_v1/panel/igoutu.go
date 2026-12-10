@@ -16,10 +16,10 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/models"
 	"sync"
 	"time"
 
@@ -41,7 +41,7 @@ const (
 	igoutuPreviewRateWindow  = time.Minute
 	igoutuPreviewRateMaxHits = 240
 	igoutuUserMaxIcons       = 2000
-	igoutuUserAgent          = "Mozilla/5.0 (compatible; AnGe-Panel/2.0)"
+	igoutuUserAgent          = "Mozilla/5.0 (compatible; Wangshu/2.0)"
 )
 
 var (
@@ -522,6 +522,9 @@ func writeFileAtomic(targetPath string, data []byte) error {
 
 // GET /api/panel/icon/igoutu/search?q=...&amount=40&offset=0
 func (a *IgoutuIcon) Search(c *gin.Context) {
+	if blockIfOnlineIconSearchDisabled(c) {
+		return
+	}
 	userInfo, _ := base.GetCurrentUserInfo(c)
 	q := strings.TrimSpace(c.Query("q"))
 	if q == "" {
@@ -663,6 +666,9 @@ type igoutuDownloadReq struct {
 
 // POST /api/panel/icon/igoutu/download
 func (a *IgoutuIcon) Download(c *gin.Context) {
+	if blockIfOnlineIconSearchDisabled(c) {
+		return
+	}
 	userInfo, _ := base.GetCurrentUserInfo(c)
 	req := igoutuDownloadReq{}
 	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {

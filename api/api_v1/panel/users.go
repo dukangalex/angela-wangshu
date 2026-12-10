@@ -3,12 +3,12 @@ package panel
 import (
 	"errors"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/lib/cmn"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/models"
 	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"

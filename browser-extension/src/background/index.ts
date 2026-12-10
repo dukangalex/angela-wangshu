@@ -60,9 +60,9 @@ import {
   getValidCachedUpdateInfo,
 } from './updateChecker'
 
-const CTX_ROOT_ID = 'ange-panel-ctx-root'
-const CTX_WEBSITE_ID = 'ange-panel-ctx-website'
-const CTX_WEBPAGE_ID = 'ange-panel-ctx-webpage'
+const CTX_ROOT_ID = 'wangshu-ctx-root'
+const CTX_WEBSITE_ID = 'wangshu-ctx-website'
+const CTX_WEBPAGE_ID = 'wangshu-ctx-webpage'
 
 async function rebuildContextMenus(): Promise<void> {
   const prefs = await getPreferences()
@@ -300,7 +300,7 @@ chrome.runtime.onConnect.addListener((port) => {
 })
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName === 'local' && changes.ange_panel_preferences) {
+  if (areaName === 'local' && changes.wangshu_preferences) {
     void rebuildContextMenus()
   }
 })

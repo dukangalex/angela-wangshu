@@ -44,7 +44,7 @@ function normalizeLangFromPanel(raw?: string): LangSetting | undefined {
 }
 
 /**
- * 始终与当前连接的 AnGe-Panel 站点完全同步主题、语言、全局圆角与插件 Slogan 设定。
+ * 始终与当前连接的 Wangshu 站点完全同步主题、语言、全局圆角与插件 Slogan 设定。
  */
 export async function syncPanelSettingsToPreferences(
   panelTheme?: string,
@@ -88,7 +88,7 @@ export async function syncPanelSettingsToPreferences(
 }
 
 /**
- * 主动探查当前浏览器中匹配已连接 origin 的 AnGe-Panel 标签页，拉取最新主题、语言、圆角与插件 Slogan 设定。
+ * 主动探查当前浏览器中匹配已连接 origin 的 Wangshu 标签页，拉取最新主题、语言、圆角与插件 Slogan 设定。
  */
 export async function syncPanelSettingsFromOpenTab(origin: string, expectedToken?: string): Promise<void> {
   const normalized = (origin || '').trim().replace(/\/+$/, '')
@@ -107,7 +107,7 @@ export async function syncPanelSettingsFromOpenTab(origin: string, expectedToken
         continue
       }
       try {
-        const resp = (await chrome.tabs.sendMessage(tab.id, { type: 'ANGE_SW_PROBE' })) as
+        const resp = (await chrome.tabs.sendMessage(tab.id, { type: 'WANGSHU_SW_PROBE' })) as
           | {
             found?: boolean
             token?: string
@@ -297,7 +297,7 @@ function isLikelyPanelTabForInject(tab: chrome.tabs.Tab, knownOrigins: ReadonlyS
   if (tab.active)
     return true
   const title = (tab.title || '').toLowerCase()
-  if (title.includes('ange-panel') || title.includes('sun-panel'))
+  if (title.includes('wangshu') || title.includes('sun-panel'))
     return true
   try {
     const parsed = new URL(tab.url)
@@ -330,7 +330,7 @@ async function tryInjectBridgeScript(tabId: number): Promise<boolean> {
 
 async function probeTabWithAutoInject(tabId: number, allowInject: boolean): Promise<TabProbeResponse | undefined> {
   try {
-    return (await chrome.tabs.sendMessage(tabId, { type: 'ANGE_SW_PROBE' })) as TabProbeResponse | undefined
+    return (await chrome.tabs.sendMessage(tabId, { type: 'WANGSHU_SW_PROBE' })) as TabProbeResponse | undefined
   }
   catch {
     if (!allowInject)
@@ -340,7 +340,7 @@ async function probeTabWithAutoInject(tabId: number, allowInject: boolean): Prom
       return undefined
     await new Promise(resolve => setTimeout(resolve, 40))
     try {
-      return (await chrome.tabs.sendMessage(tabId, { type: 'ANGE_SW_PROBE' })) as TabProbeResponse | undefined
+      return (await chrome.tabs.sendMessage(tabId, { type: 'WANGSHU_SW_PROBE' })) as TabProbeResponse | undefined
     }
     catch {
       return undefined
@@ -374,7 +374,7 @@ export async function reinjectOpenPanelTabs(): Promise<void> {
       if (typeof tab.id !== 'number')
         return
       try {
-        await chrome.tabs.sendMessage(tab.id, { type: 'ANGE_SW_PROBE' })
+        await chrome.tabs.sendMessage(tab.id, { type: 'WANGSHU_SW_PROBE' })
       }
       catch {
         await tryInjectBridgeScript(tab.id)
@@ -410,7 +410,7 @@ export async function probeOpenTabsForPanel(): Promise<PanelSession | null> {
           s += 20
         if (lastOrigin && tab.url?.startsWith(lastOrigin))
           s += 10
-        if ((tab.title || '').toLowerCase().includes('ange-panel'))
+        if ((tab.title || '').toLowerCase().includes('wangshu'))
           s += 5
         return s
       }
@@ -441,7 +441,7 @@ export async function probeOpenTabsForPanel(): Promise<PanelSession | null> {
         if (paired.connected && paired.session) {
           try {
             await chrome.tabs.sendMessage(tab.id, {
-              type: 'ANGE_SW_PAIRED_ACK',
+              type: 'WANGSHU_SW_PAIRED_ACK',
               isNewConnection: paired.isNewConnection,
               switched: paired.switched,
             })
@@ -462,7 +462,7 @@ export async function probeOpenTabsForPanel(): Promise<PanelSession | null> {
 }
 
 /**
- * 扫描当前浏览器所有已打开并登录的 AnGe-Panel 标签页，用于设置页一键切换或重新连接站点。
+ * 扫描当前浏览器所有已打开并登录的 Wangshu 标签页，用于设置页一键切换或重新连接站点。
  */
 export async function listOpenPanelTabs(): Promise<DetectedPanelTab[]> {
   let tabs: chrome.tabs.Tab[] = []
@@ -480,7 +480,7 @@ export async function listOpenPanelTabs(): Promise<DetectedPanelTab[]> {
     if (typeof tab.id !== 'number' || !isSupportedPageUrl(tab.url))
       continue
     try {
-      const resp = (await chrome.tabs.sendMessage(tab.id, { type: 'ANGE_SW_PROBE' })) as
+      const resp = (await chrome.tabs.sendMessage(tab.id, { type: 'WANGSHU_SW_PROBE' })) as
         | {
           found?: boolean
           origin?: string
@@ -523,7 +523,7 @@ export async function listOpenPanelTabs(): Promise<DetectedPanelTab[]> {
 }
 
 /**
- * 在设置页通过面板地址 + 账号密码手动重新配置并连接 AnGe-Panel 站点。
+ * 在设置页通过面板地址 + 账号密码手动重新配置并连接 Wangshu 站点。
  */
 export async function connectManualPanel(params: {
   origin: string
@@ -578,7 +578,7 @@ export async function notifyPanelTabsDataUpdated(
       try {
         if (new URL(tab.url).origin === normalized) {
           await chrome.tabs.sendMessage(tab.id, {
-            type: 'ANGE_SW_DATA_UPDATED',
+            type: 'WANGSHU_SW_DATA_UPDATED',
             ...detail,
           })
         }

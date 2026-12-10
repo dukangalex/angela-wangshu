@@ -1,9 +1,9 @@
 package userToken
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cache"
-	"sun-panel/models"
+	"wangshu/global"
+	"wangshu/lib/cache"
+	"wangshu/models"
 
 	"time"
 )

@@ -3,17 +3,17 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const defaultZipPath = resolve(__dirname, '..', '..', 'public', 'ange-panel-extension.zip')
+const defaultZipPath = resolve(__dirname, '..', '..', 'public', 'wangshu-extension.zip')
 
-const extensionId = (process.env.CWS_EXTENSION_ID || 'bkhlfjcacmhiiodgmjibkmfomnamlmff').trim()
+const extensionId = (process.env.CWS_EXTENSION_ID || '').trim()
 const clientId = (process.env.CWS_CLIENT_ID || '').trim()
 const clientSecret = (process.env.CWS_CLIENT_SECRET || '').trim()
 const refreshToken = (process.env.CWS_REFRESH_TOKEN || '').trim()
 const zipPath = (process.env.CWS_ZIP_PATH || defaultZipPath).trim()
 const publishTarget = (process.env.CWS_PUBLISH_TARGET || 'default').trim()
 
-if (!clientId || !clientSecret || !refreshToken) {
-  console.log('[CWS Publish] Skipped: CWS_CLIENT_ID / CWS_CLIENT_SECRET / CWS_REFRESH_TOKEN not configured.')
+if (!extensionId || !clientId || !clientSecret || !refreshToken) {
+  console.log('[CWS Publish] Skipped: CWS_EXTENSION_ID / CWS_CLIENT_ID / CWS_CLIENT_SECRET / CWS_REFRESH_TOKEN not configured.')
   process.exit(0)
 }
 

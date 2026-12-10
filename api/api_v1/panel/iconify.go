@@ -15,11 +15,11 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/siteFavicon"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/lib/siteFavicon"
+	"wangshu/models"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -1051,6 +1051,9 @@ type iconifySearchUpstream struct {
 
 // GET /api/panel/icon/iconify/search?q=...&limit=48
 func (a *IconifyIcon) Search(c *gin.Context) {
+	if blockIfOnlineIconSearchDisabled(c) {
+		return
+	}
 	userInfo, _ := base.GetCurrentUserInfo(c)
 	q := strings.TrimSpace(c.Query("q"))
 	if q == "" {
@@ -1205,6 +1208,9 @@ type iconifyDownloadReq struct {
 
 // POST /api/panel/icon/iconify/download
 func (a *IconifyIcon) Download(c *gin.Context) {
+	if blockIfOnlineIconSearchDisabled(c) {
+		return
+	}
 	userInfo, _ := base.GetCurrentUserInfo(c)
 	req := iconifyDownloadReq{}
 	if err := c.ShouldBindBodyWith(&req, binding.JSON); err != nil {

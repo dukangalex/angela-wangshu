@@ -15,11 +15,11 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/iniConfig"
-	"sun-panel/models"
-	"sun-panel/models/datatype"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/lib/iniConfig"
+	"wangshu/models"
+	"wangshu/models/datatype"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -1416,8 +1416,8 @@ func TestItemIconMultilineNoteSaveClearAndTruncate(t *testing.T) {
 
 	multilineNote := "第一行：部署在 192.168.3.5:1001\n第二行：管理员账号 admin\n第三行：定期备份数据库"
 	createBody, _ := json.Marshal(map[string]any{
-		"title":           "TopIP",
-		"url":             "https://topip.sbs",
+		"title":           "Example",
+		"url":             "https://example.com",
 		"itemIconGroupId": g.ID,
 		"openMethod":      2,
 		"description":     "IP 检测",
@@ -1463,8 +1463,8 @@ func TestItemIconMultilineNoteSaveClearAndTruncate(t *testing.T) {
 	// 编辑清空 note 应持久化为空字符串
 	clearBody, _ := json.Marshal(map[string]any{
 		"id":              resp1.Data.ID,
-		"title":           "TopIP",
-		"url":             "https://topip.sbs",
+		"title":           "Example",
+		"url":             "https://example.com",
 		"itemIconGroupId": g.ID,
 		"openMethod":      2,
 		"description":     "IP 检测",
@@ -1484,8 +1484,8 @@ func TestItemIconMultilineNoteSaveClearAndTruncate(t *testing.T) {
 	longNote := strings.Repeat("备", maxItemNoteRunes+200)
 	longBody, _ := json.Marshal(map[string]any{
 		"id":              resp1.Data.ID,
-		"title":           "TopIP",
-		"url":             "https://topip.sbs",
+		"title":           "Example",
+		"url":             "https://example.com",
 		"itemIconGroupId": g.ID,
 		"openMethod":      2,
 		"note":            longNote,

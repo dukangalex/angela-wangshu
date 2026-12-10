@@ -8,9 +8,9 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
-	"sun-panel/global"
-	"sun-panel/lib/iniConfig"
-	"sun-panel/models"
+	"wangshu/global"
+	"wangshu/lib/iniConfig"
+	"wangshu/models"
 	"sync"
 	"testing"
 

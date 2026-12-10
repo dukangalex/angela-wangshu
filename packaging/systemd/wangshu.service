@@ -1,0 +1,17 @@
+[Unit]
+Description=Wangshu
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wangshu
+Group=wangshu
+WorkingDirectory=/opt/wangshu
+ExecStart=/opt/wangshu/wangshu
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+{
+	"admin/services/wangshu": {
+		"title": "Wangshu",
+		"order": 60,
+		"action": {
+			"type": "view",
+			"path": "wangshu"
+		},
+		"depends": {
+			"acl": [ "luci-app-wangshu" ],
+			"uci": { "wangshu": true }
+		}
+	}
+}

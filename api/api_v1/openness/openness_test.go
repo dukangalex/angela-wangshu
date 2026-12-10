@@ -5,9 +5,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
-	"sun-panel/global"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"wangshu/global"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/models"
 	"testing"
 
 	"github.com/gin-gonic/gin"

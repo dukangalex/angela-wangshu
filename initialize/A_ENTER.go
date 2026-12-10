@@ -5,19 +5,19 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"sun-panel/global"
-	"sun-panel/initialize/cUserToken"
-	"sun-panel/initialize/config"
-	"sun-panel/initialize/database"
-	"sun-panel/initialize/lang"
-	"sun-panel/initialize/other"
-	"sun-panel/initialize/redis"
-	"sun-panel/initialize/runlog"
-	"sun-panel/initialize/systemSettingCache"
-	"sun-panel/initialize/userToken"
-	"sun-panel/lib/cmn"
-	"sun-panel/models"
-	"sun-panel/structs"
+	"wangshu/global"
+	"wangshu/initialize/cUserToken"
+	"wangshu/initialize/config"
+	"wangshu/initialize/database"
+	"wangshu/initialize/lang"
+	"wangshu/initialize/other"
+	"wangshu/initialize/redis"
+	"wangshu/initialize/runlog"
+	"wangshu/initialize/systemSettingCache"
+	"wangshu/initialize/userToken"
+	"wangshu/lib/cmn"
+	"wangshu/models"
+	"wangshu/structs"
 
 	"github.com/gin-gonic/gin"
 )
@@ -219,6 +219,6 @@ func Logo() {
 
 	versionInfo := cmn.GetSysVersionInfo()
 	fmt.Println("Version:", versionInfo.Version)
-	fmt.Println("Welcome to the AnGe-Panel.")
-	fmt.Println("Project address:", "https://github.com/liandu2024/AnGe-Panel")
+	fmt.Println("Welcome to the Wangshu.")
+	fmt.Println("Project address:", "https://github.com/dukangalex/angela-wangshu")
 }

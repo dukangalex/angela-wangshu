@@ -1,7 +1,7 @@
 services:
-  ange-panel:
-    image: ghcr.io/liandu2024/ange-panel:v2.25
-    container_name: ange-panel
+  wangshu:
+    image: ghcr.io/dukangalex/angela-wangshu:latest
+    container_name: wangshu
     volumes:
       - ./data:/data
     ports:

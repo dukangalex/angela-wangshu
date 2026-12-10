@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sun-panel/lib/cmn"
-	"sun-panel/models"
-	"sun-panel/models/datatype"
+	"wangshu/lib/cmn"
+	"wangshu/models"
+	"wangshu/models/datatype"
 	"time"
 
 	"github.com/glebarez/sqlite"
@@ -266,6 +266,7 @@ func NotFoundAndCreateUser(db *gorm.DB) error {
 		fUser.Name = "管理员"
 		fUser.Status = 1
 		fUser.Role = 1
+		fUser.MustChangePassword = true
 		hashed, errHash := cmn.HashPassword("admin")
 		if errHash != nil {
 			return errHash

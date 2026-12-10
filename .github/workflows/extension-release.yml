@@ -29,7 +29,7 @@ jobs:
       - name: Install, test and pack browser extension
         working-directory: browser-extension
         run: |
-          npx --yes pnpm@12 install --frozen-lockfile
+          npx --yes pnpm@12 install --no-frozen-lockfile
           npx --yes pnpm@12 type-check
           npx --yes pnpm@12 test
           npx --yes pnpm@12 pack:zip
@@ -42,8 +42,8 @@ jobs:
             TAG_NAME="${{ inputs.tag }}"
           fi
           mkdir -p ext-release-assets
-          cp public/ange-panel-extension.zip ext-release-assets/ange-panel-extension.zip
-          (cd ext-release-assets && sha256sum ange-panel-extension.zip > SHA256SUMS.txt)
+          cp public/wangshu-extension.zip ext-release-assets/wangshu-extension.zip
+          (cd ext-release-assets && sha256sum wangshu-extension.zip > SHA256SUMS.txt)
           ls -lh ext-release-assets
 
       - name: Publish Extension Release (does not override panel latest)
@@ -54,16 +54,16 @@ jobs:
           make_latest: "false"
           generate_release_notes: true
           files: |
-            ext-release-assets/ange-panel-extension.zip
+            ext-release-assets/wangshu-extension.zip
             ext-release-assets/SHA256SUMS.txt
 
       - name: Auto-upload & publish to Chrome Web Store (if secrets configured)
         env:
-          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID || 'bkhlfjcacmhiiodgmjibkmfomnamlmff' }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-          CWS_ZIP_PATH: ext-release-assets/ange-panel-extension.zip
+          CWS_ZIP_PATH: ext-release-assets/wangshu-extension.zip
         run: node browser-extension/scripts/publish-cws.mjs
 
       - name: Auto-upload & publish to Microsoft Edge Add-ons (if secrets configured)
@@ -71,6 +71,6 @@ jobs:
           EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
           EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
           EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
-          EDGE_ZIP_PATH: ext-release-assets/ange-panel-extension.zip
+          EDGE_ZIP_PATH: ext-release-assets/wangshu-extension.zip
           EDGE_RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: node browser-extension/scripts/publish-edge.mjs

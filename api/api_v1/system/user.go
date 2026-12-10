@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"net/url"
 	"strings"
-	"sun-panel/api/api_v1/common/apiData/systemApiStructs"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/api/api_v1/common/base"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/models"
+	"wangshu/api/api_v1/common/apiData/systemApiStructs"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/api/api_v1/common/base"
+	"wangshu/global"
+	"wangshu/lib/cmn"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/models"
 	"sync"
 	"time"
 	"unicode/utf8"
@@ -198,8 +198,9 @@ func (a *UserApi) UpdatePasssword(c *gin.Context) {
 		return
 	}
 	res := global.Db.Model(&models.User{}).Where("id", userInfo.ID).Updates(map[string]interface{}{
-		"password": hashedPwd,
-		"token":    "",
+		"password":             hashedPwd,
+		"token":                "",
+		"must_change_password": false,
 	})
 	if res.Error != nil {
 		apiReturn.ErrorDatabase(c, res.Error.Error())

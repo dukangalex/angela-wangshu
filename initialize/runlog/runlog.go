@@ -3,8 +3,8 @@ package runlog
 import (
 	"os"
 	"path/filepath"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
+	"wangshu/global"
+	"wangshu/lib/cmn"
 
 	"go.uber.org/zap"
 )

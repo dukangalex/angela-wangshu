@@ -2,7 +2,7 @@ package global
 
 import (
 	"strconv"
-	"sun-panel/lib/cache"
+	"wangshu/lib/cache"
 )
 
 type RateLimiter struct {

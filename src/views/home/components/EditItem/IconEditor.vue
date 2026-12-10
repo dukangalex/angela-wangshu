@@ -1346,6 +1346,7 @@ onBeforeUnmount(() => {
           Icons by igoutu.cn
         </a>
         <span>{{ $t('iconItem.autoSaveLocalLib') }}</span>
+        <span>{{ $t('iconItem.onlineSearchPrivacyNote') }}</span>
       </div>
     </div>
 

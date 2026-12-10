@@ -620,19 +620,19 @@ const onMediaChange = (e: MediaQueryListEvent) => {
 const onStorageChanged = (changes: { [key: string]: chrome.storage.StorageChange }, area: string) => {
   if (area !== 'local')
     return
-  if (changes.ange_panel_preferences?.newValue) {
+  if (changes.wangshu_preferences?.newValue) {
     prefs.value = {
       ...DEFAULT_PREFERENCES,
-      ...(changes.ange_panel_preferences.newValue as Partial<ExtensionPreferences>),
+      ...(changes.wangshu_preferences.newValue as Partial<ExtensionPreferences>),
     }
   }
-  if (changes.ange_panel_update_cache) {
-    const nextUpdate = changes.ange_panel_update_cache.newValue as ExtensionUpdateInfo | undefined
+  if (changes.wangshu_update_cache) {
+    const nextUpdate = changes.wangshu_update_cache.newValue as ExtensionUpdateInfo | undefined
     updateInfo.value = sanitizeUpdateInfo(nextUpdate)
   }
-  if (changes.ange_panel_session) {
-    const prev = (changes.ange_panel_session.oldValue as PanelSession | undefined) || null
-    const next = (changes.ange_panel_session.newValue as PanelSession | undefined) || null
+  if (changes.wangshu_session) {
+    const prev = (changes.wangshu_session.oldValue as PanelSession | undefined) || null
+    const next = (changes.wangshu_session.newValue as PanelSession | undefined) || null
     session.value = next
     if (next) {
       lastPanelOrigin.value = next.origin

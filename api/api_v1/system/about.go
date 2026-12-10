@@ -5,10 +5,10 @@ import (
 	"regexp"
 	"runtime"
 	"strings"
-	"sun-panel/api/api_v1/common/apiReturn"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/cmn/systemSetting"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/global"
+	"wangshu/lib/cmn"
+	"wangshu/lib/cmn/systemSetting"
 
 	"github.com/gin-gonic/gin"
 )
@@ -25,7 +25,7 @@ var macProductVersionRe = regexp.MustCompile(`(?s)<key>ProductVersion</key>\s*<s
 //   - 其他平台回退 runtime.GOOS（如 "darwin" / "windows"）
 func detectRuntimeEnv() string {
 	return detectRuntimeEnvWith(
-		os.Getenv("ANGE_RUNTIME_ENV"),
+		cmn.GetenvFirst("WANGSHU_RUNTIME_ENV", "ANGE_RUNTIME_ENV"),
 		global.ISDOCKER,
 		runtime.GOOS,
 		func(path string) bool {
@@ -93,7 +93,7 @@ func parseKVRelease(content string) map[string]string {
 
 func detectOSRelease(runtimeEnv string) string {
 	return detectOSReleaseWith(
-		os.Getenv("ANGE_OS_RELEASE"),
+		cmn.GetenvFirst("WANGSHU_OS_RELEASE", "ANGE_OS_RELEASE"),
 		runtimeEnv,
 		runtime.GOOS,
 		func(p string) string {
@@ -188,7 +188,7 @@ func (a *About) Get(c *gin.Context) {
 	env := detectRuntimeEnv()
 	slogans := systemSetting.GetSloganConfig(global.SystemSetting)
 	apiReturn.SuccessData(c, gin.H{
-		"appName":         "AnGe-Panel",
+		"appName":         "望舒 Wangshu",
 		"versionName":     strings.TrimSpace(version.Version),
 		"versionCode":     version.Version_code,
 		"runtimeEnv":      env,

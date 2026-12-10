@@ -49,27 +49,27 @@ jobs:
             local goarch="$1"
             local goarm="$2"
             local label="$3"
-            local out_bin="release-bin/ange-panel_${label}"
+            local out_bin="release-bin/wangshu_${label}"
             echo "Building linux/${label} (GOARCH=${goarch} GOARM=${goarm})..."
             if [ -n "$goarm" ]; then
               CGO_ENABLED=0 GOOS=linux GOARCH="$goarch" GOARM="$goarm" \
                 go build -trimpath \
-                -ldflags="-s -w -X sun-panel/global.RUNCODE=release -X sun-panel/global.BUILDCOMMIT=${SHORT_SHA}" \
+                -ldflags="-s -w -X wangshu/global.RUNCODE=release -X wangshu/global.BUILDCOMMIT=${SHORT_SHA}" \
                 -o "$out_bin" ./main.go
             else
               CGO_ENABLED=0 GOOS=linux GOARCH="$goarch" \
                 go build -trimpath \
-                -ldflags="-s -w -X sun-panel/global.RUNCODE=release -X sun-panel/global.BUILDCOMMIT=${SHORT_SHA}" \
+                -ldflags="-s -w -X wangshu/global.RUNCODE=release -X wangshu/global.BUILDCOMMIT=${SHORT_SHA}" \
                 -o "$out_bin" ./main.go
             fi
 
             local stage="release-bin/stage_${label}"
             mkdir -p "$stage"
-            cp "$out_bin" "${stage}/ange-panel"
-            chmod 0755 "${stage}/ange-panel"
-            cp deploy/linux/ange-panel.service "${stage}/ange-panel.service"
-            tar -czf "release-assets/ange-panel_${VERSION}_linux_${label}.tar.gz" \
-              -C "$stage" ange-panel ange-panel.service
+            cp "$out_bin" "${stage}/wangshu"
+            chmod 0755 "${stage}/wangshu"
+            cp deploy/linux/wangshu.service "${stage}/wangshu.service"
+            tar -czf "release-assets/wangshu_${VERSION}_linux_${label}.tar.gz" \
+              -C "$stage" wangshu wangshu.service
           }
 
           build_one amd64   ""  amd64
@@ -80,19 +80,19 @@ jobs:
 
           # Build OpenWrt .ipk packages (no SDK required)
           chmod +x deploy/openwrt/build-ipk.sh
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_amd64   --arch x86_64                  --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_arm64   --arch aarch64_generic         --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_arm64   --arch aarch64_cortex-a53      --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_arm64   --arch aarch64_cortex-a72      --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_armv7   --arch arm_cortex-a7_neon-vfpv4 --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_armv7   --arch arm_cortex-a9_vfpv3-d16  --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_386     --arch i386_pentium4           --out release-assets
-          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/ange-panel_riscv64 --arch riscv64_riscv64         --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_amd64   --arch x86_64                  --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_arm64   --arch aarch64_generic         --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_arm64   --arch aarch64_cortex-a53      --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_arm64   --arch aarch64_cortex-a72      --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_armv7   --arch arm_cortex-a7_neon-vfpv4 --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_armv7   --arch arm_cortex-a9_vfpv3-d16  --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_386     --arch i386_pentium4           --out release-assets
+          ./deploy/openwrt/build-ipk.sh --version "$VERSION" --bin release-bin/wangshu_riscv64 --arch riscv64_riscv64         --out release-assets
           ./deploy/openwrt/build-ipk.sh --luci --version "$VERSION" --out release-assets
 
-          # Include browser extension package if present (fixed name for /releases/latest/download/ange-panel-extension.zip)
-          if [ -f "public/ange-panel-extension.zip" ]; then
-            cp "public/ange-panel-extension.zip" "release-assets/ange-panel-extension.zip"
+          # Include browser extension package if present (fixed name for /releases/latest/download/wangshu-extension.zip)
+          if [ -f "public/wangshu-extension.zip" ]; then
+            cp "public/wangshu-extension.zip" "release-assets/wangshu-extension.zip"
           fi
 
           (cd release-assets && shopt -s nullglob && sha256sum *.tar.gz *.ipk *.zip > SHA256SUMS.txt)
@@ -105,11 +105,15 @@ jobs:
             TAG_NAME="${{ inputs.tag }}"
           fi
           VERSION="${TAG_NAME#v}"
+          if [ -f UPDATELOG.md ]; then
           awk -v heading="## v${VERSION}" '
             $0 == heading { found = 1; print; next }
             found && /^## v/ { exit }
             found { print }
           ' UPDATELOG.md > release-notes.md
+          else
+            : > release-notes.md
+          fi
           if ! test -s release-notes.md; then
             printf '%s\n' "$TAG_NAME" > release-notes.md
           fi

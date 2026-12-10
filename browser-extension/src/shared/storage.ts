@@ -5,12 +5,12 @@ import type {
   PanelSession,
 } from './types'
 
-const KEY_SESSION = 'ange_panel_session'
-const KEY_LAST_ORIGIN = 'ange_panel_last_origin'
-const KEY_PREFS = 'ange_panel_preferences'
-const KEY_GROUPS_CACHE = 'ange_panel_groups_cache'
-const KEY_UPDATE_CACHE = 'ange_panel_update_cache'
-const KEY_AUTO_RELOADED_VERSION = 'ange_panel_auto_reloaded_version'
+const KEY_SESSION = 'wangshu_session'
+const KEY_LAST_ORIGIN = 'wangshu_last_origin'
+const KEY_PREFS = 'wangshu_preferences'
+const KEY_GROUPS_CACHE = 'wangshu_groups_cache'
+const KEY_UPDATE_CACHE = 'wangshu_update_cache'
+const KEY_AUTO_RELOADED_VERSION = 'wangshu_auto_reloaded_version'
 
 export const DEFAULT_PREFERENCES: ExtensionPreferences = {
   theme: 'system',

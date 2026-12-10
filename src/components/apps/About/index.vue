@@ -7,8 +7,6 @@ import { applyUpdate, checkUpdate, get as getAboutInfo } from '@/api/system/abou
 import { useAppStore, useAuthStore } from '@/store'
 import { PANEL_SLOGAN_MAX_LENGTH, sanitizeSloganText } from '@/utils/slogan'
 import srcGithub from '@/assets/about_image/github.png'
-import srcTelegram from '@/assets/about_image/telegram.svg'
-import srcMarket from '@/assets/about_image/market.svg'
 import srcOpenWrt from '@/assets/about_image/openwrt.svg'
 import srcLinux from '@/assets/about_image/linux-color.svg'
 import srcLinuxLight from '@/assets/about_image/linux-color-light.svg'
@@ -251,7 +249,7 @@ function handleCancelUpdate() {
 }
 
 function handleOpenReleasePage() {
-  const url = updateInfo.value?.releaseUrl || 'https://github.com/liandu2024/AnGe-Panel/releases'
+  const url = updateInfo.value?.releaseUrl || 'https://github.com/dukangalex/angela-wangshu/releases'
   window.open(url, '_blank', 'noopener,noreferrer')
 }
 
@@ -288,7 +286,7 @@ onUnmounted(() => {
   <div class="sp-about-wrap">
     <div class="sp-about-hero">
       <div class="sp-about-logo-frame">
-        <svg viewBox="0 0 512 512" width="68" height="68" fill="none" role="img" aria-label="AnGe-Panel" class="sp-about-logo-img">
+        <svg viewBox="0 0 512 512" width="68" height="68" fill="none" role="img" aria-label="望舒 Wangshu" class="sp-about-logo-img">
           <defs>
             <linearGradient id="ange-about-teal" x1="256.35" y1="60" x2="463.55" y2="452" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#14B8A6" />
@@ -301,14 +299,14 @@ onUnmounted(() => {
         </svg>
       </div>
       <h2 class="sp-about-name">
-        AnGe-Panel
+        望舒 Wangshu
       </h2>
       <p class="sp-about-slogan">
         {{ effectivePanelSlogan }}
       </p>
       <div class="flex items-center gap-2 mt-1.5">
         <a
-          href="https://github.com/liandu2024/AnGe-Panel/releases"
+          href="https://github.com/dukangalex/angela-wangshu/releases"
           target="_blank"
           rel="noopener noreferrer"
           class="sp-version-pill font-mono-tabular"
@@ -363,44 +361,9 @@ onUnmounted(() => {
     <div class="sp-about-divider" />
 
     <div class="sp-about-links">
-      <a href="https://github.com/liandu2024/AnGe-Panel" target="_blank" rel="noopener noreferrer" class="sp-community-chip">
+      <a href="https://github.com/dukangalex/angela-wangshu" target="_blank" rel="noopener noreferrer" class="sp-community-chip">
         <img class="w-4 h-4 object-contain" :src="srcGithub" alt="GitHub">
         <span>GitHub</span>
-      </a>
-      <a href="https://t.me/angeworld2024" target="_blank" rel="noopener noreferrer" class="sp-community-chip">
-        <img class="w-4 h-4 object-contain" :src="srcTelegram" alt="Telegram">
-        <span>{{ $t('apps.about.tgGroup') }}</span>
-      </a>
-      <a href="https://blog.angeworld.cc/market" target="_blank" rel="noopener noreferrer" class="sp-community-chip">
-        <img class="w-4 h-4 object-contain" :src="srcMarket" alt="Market">
-        <span>{{ $t('apps.about.market') }}</span>
-      </a>
-    </div>
-
-    <div class="sp-about-cta-row">
-      <a
-        href="https://ai.opendoor.sbs"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="sp-ai-btn is-primary"
-      >
-        {{ $t('apps.about.opendoorCta') }}
-      </a>
-      <a
-        href="https://downman.sbs"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="sp-ai-btn is-primary"
-      >
-        {{ $t('apps.about.downmanCta') }}
-      </a>
-      <a
-        href="https://topip.sbs"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="sp-ai-btn is-primary"
-      >
-        {{ $t('apps.about.topipCta') }}
       </a>
     </div>
 
@@ -749,40 +712,6 @@ onUnmounted(() => {
 .sp-community-chip:hover {
   border-color: var(--sp-accent);
   color: var(--sp-accent);
-}
-
-.sp-about-cta-row {
-  margin-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.sp-ai-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  padding: 0 18px;
-  border-radius: var(--sp-ui-radius-sm);
-  border: 1px solid var(--sp-border);
-  font-size: 13px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color var(--sp-dur-fast) var(--sp-ease),
-              border-color var(--sp-dur-fast) var(--sp-ease),
-              color var(--sp-dur-fast) var(--sp-ease);
-}
-
-.sp-ai-btn.is-primary {
-  background-color: var(--sp-accent-tint);
-  border-color: var(--sp-accent-ring);
-  color: var(--sp-accent);
-}
-
-.sp-ai-btn.is-primary:hover {
-  border-color: var(--sp-accent);
 }
 
 .sp-about-credit {

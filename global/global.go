@@ -2,12 +2,12 @@ package global
 
 import (
 	"io/fs"
-	"sun-panel/initialize/database"
-	"sun-panel/lib/cache"
-	"sun-panel/lib/cmn/systemSetting"
-	"sun-panel/lib/iniConfig"
-	"sun-panel/lib/language"
-	"sun-panel/models"
+	"wangshu/initialize/database"
+	"wangshu/lib/cache"
+	"wangshu/lib/cmn/systemSetting"
+	"wangshu/lib/iniConfig"
+	"wangshu/lib/language"
+	"wangshu/models"
 
 	redis "github.com/redis/go-redis/v9"
 	"go.uber.org/zap"

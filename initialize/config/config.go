@@ -2,9 +2,9 @@ package config
 
 import (
 	"os"
-	"sun-panel/global"
-	"sun-panel/lib/cmn"
-	"sun-panel/lib/iniConfig"
+	"wangshu/global"
+	"wangshu/lib/cmn"
+	"wangshu/lib/iniConfig"
 )
 
 func getDefaultConfig() map[string]map[string]string {

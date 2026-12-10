@@ -1,8 +1,8 @@
 package rateLimitCache
 
 import (
-	"sun-panel/global"
-	"sun-panel/lib/cache"
+	"wangshu/global"
+	"wangshu/lib/cache"
 	"time"
 )
 

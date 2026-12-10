@@ -16,8 +16,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"sun-panel/models"
-	"sun-panel/models/datatype"
+	"wangshu/models"
+	"wangshu/models/datatype"
 	"testing"
 	"unicode/utf8"
 )
@@ -553,7 +553,7 @@ func TestBackupZipImportSecurityRejections(t *testing.T) {
 	r := newTestRouterWithUser(u)
 	r.POST("/backup/import", iconAPI.ImportBackupZip)
 
-	validManifest := `{"version":2,"format":"ange-panel-backup","appName":"Sun-Panel-Config","icons":[{"title":"T","sort":1,"children":[]}]}`
+	validManifest := `{"version":2,"format":"wangshu-backup","appName":"Sun-Panel-Config","icons":[{"title":"T","sort":1,"children":[]}]}`
 
 	cases := []struct {
 		name  string
@@ -583,7 +583,7 @@ func TestBackupZipImportSecurityRejections(t *testing.T) {
 		{
 			name: "javascript url in backgroundImageSrc",
 			files: map[string][]byte{
-				"backup.json": []byte(`{"version":2,"format":"ange-panel-backup","appName":"Sun-Panel-Config","icons":[{"title":"T","sort":1,"children":[]}],"userConfig":{"panel":{"backgroundImageSrc":"javascript:alert(1)"}}}`),
+				"backup.json": []byte(`{"version":2,"format":"wangshu-backup","appName":"Sun-Panel-Config","icons":[{"title":"T","sort":1,"children":[]}],"userConfig":{"panel":{"backgroundImageSrc":"javascript:alert(1)"}}}`),
 			},
 		},
 	}
