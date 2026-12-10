@@ -1,5 +1,5 @@
 export const CONTROL_BG_LIGHT = '#FFFFFF'
-export const CONTROL_BG_DARK = '#1E2530'
+export const CONTROL_BG_DARK = '#16213A'
 // 底层字段 controlBgOpacity / controlBgHoverOpacity 存储不透明度（0 = 全透，100 = 实色）
 // 默认背景透明度 60%（不透明度 40%），默认鼠标悬停背景透明度 30%（不透明度 70%）
 export const DEFAULT_CONTROL_BG_OPACITY = 40
@@ -10,7 +10,7 @@ export const HOVER_OPACITY_BOOST = 30
 
 // 动态悬停双色系统：沉稳主题深松石绿（#0F5E57，边框采用半透明柔化）与极浅暖黄（#FEF3C7）
 export const HOVER_DEEP_TEAL = '#0F5E57'
-export const HOVER_DEEP_TEAL_BORDER = 'rgba(15, 118, 110, 0.56)'
+export const HOVER_DEEP_TEAL_BORDER = 'rgba(30, 64, 175, 0.56)'
 export const HOVER_DEEP_BLUE = HOVER_DEEP_TEAL
 export const HOVER_DEEP_BLUE_BORDER = HOVER_DEEP_TEAL_BORDER
 export const HOVER_SOFT_YELLOW = '#FEF3C7'
@@ -54,7 +54,7 @@ function formatAlpha(alpha: number): string {
 
 export function controlBgRgba(isDark: boolean, opacityPercent: number): string {
   const alpha = formatAlpha(clampControlBgOpacity(opacityPercent) / 100)
-  return isDark ? `rgba(30, 37, 48, ${alpha})` : `rgba(255, 255, 255, ${alpha})`
+  return isDark ? `rgba(22, 33, 58, ${alpha})` : `rgba(255, 255, 255, ${alpha})`
 }
 
 export interface ComputedSurfaceCssVars {
@@ -137,7 +137,7 @@ export function computeControlSurfaceCssVars(
   // 下拉菜单、右键菜单、气泡与提示条等浮层会覆盖在其他控件上方，非完全实色时保持毛玻璃以兼顾通透与可读性
   const floatingBlur = (effectiveOpacity < 100 || hoverEffectiveOpacity < 100) ? 'blur(12px)' : 'none'
 
-  // 高透明（低不透明度）时以底层画布明暗决定前景色；中高不透明度下浅色配深字、深色(#1E2530)配浅字
+  // 高透明（低不透明度）时以底层画布明暗决定前景色；中高不透明度下浅色配深字、深色(#16213A)配浅字
   const useLightSurfaceText = effectiveOpacity < 35
     ? !isDarkBackground
     : !isDark
@@ -146,7 +146,7 @@ export function computeControlSurfaceCssVars(
   const inkSecondary = useLightSurfaceText ? '#4B5563' : 'rgba(243, 246, 250, 0.76)'
   const inkMuted = useLightSurfaceText ? '#6B7280' : 'rgba(243, 246, 250, 0.62)'
   const border = useLightSurfaceText
-    ? (isCleanCanvas ? '#D5DCE6' : 'rgba(15, 23, 42, 0.14)')
+    ? (isCleanCanvas ? '#D2DCEC' : 'rgba(15, 23, 42, 0.14)')
     : 'rgba(255, 255, 255, 0.18)'
   const subtle = useLightSurfaceText ? 'rgba(15, 23, 42, 0.06)' : 'rgba(255, 255, 255, 0.10)'
 
@@ -183,7 +183,7 @@ export function computeControlSurfaceCssVars(
     : !isDark
   const tooltipInk = useLightTooltipText ? '#111827' : '#F3F6FA'
   const tooltipBorder = useLightTooltipText
-    ? (isCleanCanvas ? '#D5DCE6' : 'rgba(15, 23, 42, 0.14)')
+    ? (isCleanCanvas ? '#D2DCEC' : 'rgba(15, 23, 42, 0.14)')
     : 'rgba(255, 255, 255, 0.18)'
 
   // 四象限动态悬停体系：
@@ -194,10 +194,10 @@ export function computeControlSurfaceCssVars(
   const hoverBorderColor = isDark ? HOVER_SOFT_YELLOW_BORDER : HOVER_DEEP_TEAL_BORDER
   const hoverHalo = isDarkBackground
     ? '0 0 12px rgba(254, 243, 199, 0.18), 0 0 4px rgba(254, 243, 199, 0.12)'
-    : '0 0 14px rgba(15, 118, 110, 0.24), 0 0 4px rgba(15, 118, 110, 0.16)'
+    : '0 0 14px rgba(30, 64, 175, 0.24), 0 0 4px rgba(30, 64, 175, 0.16)'
   const focusHalo = isDarkBackground
     ? '0 0 14px rgba(254, 243, 199, 0.24), 0 0 5px rgba(254, 243, 199, 0.16)'
-    : '0 0 16px rgba(15, 118, 110, 0.32), 0 0 5px rgba(15, 118, 110, 0.20)'
+    : '0 0 16px rgba(30, 64, 175, 0.32), 0 0 5px rgba(30, 64, 175, 0.20)'
 
   const hoverGlow = `inset 0 0 0 1px ${hoverBorderColor}, ${hoverHalo}`
   const focusGlow = `inset 0 0 0 1px ${hoverBorderColor}, ${focusHalo}`
@@ -207,7 +207,7 @@ export function computeControlSurfaceCssVars(
   const hoverTextOnBg = isDarkBackground ? HOVER_SOFT_YELLOW : HOVER_DEEP_TEAL
   const hoverTextGlow = isDarkBackground
     ? '0 0 8px rgba(254, 243, 199, 0.22)'
-    : '0 0 7px rgba(15, 118, 110, 0.20)'
+    : '0 0 7px rgba(30, 64, 175, 0.20)'
   const isTransparentOnWallpaper = !isCleanCanvas && opacity < 35
   const hoverTextOnSurface = isTransparentOnWallpaper
     ? hoverTextOnBg
@@ -223,14 +223,14 @@ export function computeControlSurfaceCssVars(
     ? bg
     : isCleanCanvas
       ? (isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)')
-      : (isDark ? 'rgba(30, 37, 48, 0.22)' : 'rgba(255, 255, 255, 0.16)')
+      : (isDark ? 'rgba(22, 33, 58, 0.22)' : 'rgba(255, 255, 255, 0.16)')
   const skeletonBgEnd = effectiveOpacity > 0
     ? ((isCleanCanvas && isDark)
         ? `rgba(34, 42, 56, ${skeletonEndAlpha})`
-        : (isDark ? `rgba(30, 37, 48, ${skeletonEndAlpha})` : `rgba(255, 255, 255, ${skeletonEndAlpha})`))
+        : (isDark ? `rgba(22, 33, 58, ${skeletonEndAlpha})` : `rgba(255, 255, 255, ${skeletonEndAlpha})`))
     : isCleanCanvas
       ? (isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(15, 23, 42, 0.04)')
-      : (isDark ? 'rgba(30, 37, 48, 0.12)' : 'rgba(255, 255, 255, 0.08)')
+      : (isDark ? 'rgba(22, 33, 58, 0.12)' : 'rgba(255, 255, 255, 0.08)')
 
   return {
     '--sp-control-bg': bg,

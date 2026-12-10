@@ -6303,7 +6303,7 @@ onUnmounted(() => {
 }
 
 :global(.dark .sp-network-badge) {
-  color: #0a0d12;
+  color: #0A1120;
 }
 
 .sp-tool-btn:hover {

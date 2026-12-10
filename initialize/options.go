@@ -103,10 +103,10 @@ func ResolveEffectiveListenAddr() (addr string, host string, port int, err error
 	}
 	return ResolveListenAddr(
 		global.ListenHost,
-		cmn.GetenvFirst("WANGSHU_HOST", "ANGE_HOST"),
+		os.Getenv("WANGSHU_HOST"),
 		cfgHost,
 		global.ListenPort,
-		cmn.GetenvFirst("WANGSHU_PORT", "ANGE_PORT"),
+		os.Getenv("WANGSHU_PORT"),
 		cfgPort,
 	)
 }
@@ -143,7 +143,7 @@ func ApplyRuntimeOptions(opts RuntimeOptions) error {
 	// 日志写入策略：显式 -log-file > WANGSHU_LOG_FILE > 默认 true
 	if opts.LogFileSet {
 		global.LogToFile = opts.LogFile
-	} else if envLog := cmn.GetenvFirst("WANGSHU_LOG_FILE", "ANGE_LOG_FILE"); strings.TrimSpace(envLog) != "" {
+	} else if envLog := os.Getenv("WANGSHU_LOG_FILE"); strings.TrimSpace(envLog) != "" {
 		global.LogToFile = parseBoolEnv(envLog, true)
 	} else {
 		global.LogToFile = true
@@ -167,7 +167,7 @@ func ApplyRuntimeOptions(opts RuntimeOptions) error {
 	// 决定外部前端目录（显式 -web-dir / WANGSHU_WEB_DIR > origCwd/web > execDir/web；若均不存在则置空走内置 embed.FS）
 	rawWebDir := strings.TrimSpace(opts.WebDir)
 	if rawWebDir == "" {
-		rawWebDir = strings.TrimSpace(cmn.GetenvFirst("WANGSHU_WEB_DIR", "ANGE_WEB_DIR"))
+		rawWebDir = strings.TrimSpace(os.Getenv("WANGSHU_WEB_DIR"))
 	}
 	if rawWebDir != "" {
 		if absWeb, absErr := filepath.Abs(rawWebDir); absErr == nil {
@@ -187,7 +187,7 @@ func ApplyRuntimeOptions(opts RuntimeOptions) error {
 	// （Docker 容器内由 entrypoint.sh 通过 WANGSHU_DATA_DIR 建立 /app/* -> /data/* 软链，保持 CWD=/app 不变）
 	rawDataDir := strings.TrimSpace(opts.DataDir)
 	if rawDataDir == "" && global.ISDOCKER == "" {
-		rawDataDir = strings.TrimSpace(cmn.GetenvFirst("WANGSHU_DATA_DIR", "ANGE_DATA_DIR"))
+		rawDataDir = strings.TrimSpace(os.Getenv("WANGSHU_DATA_DIR"))
 	}
 
 	// 在切换工作目录前先探测外部 seed 目录位置

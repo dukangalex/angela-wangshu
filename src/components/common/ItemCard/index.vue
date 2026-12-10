@@ -29,7 +29,7 @@ const propClass = ref(props.class)
 
     <div v-if="cardTypeStyle === PanelPanelConfigStyleEnum.icon" class="item-card-small">
       <div
-        class="item-card-small-icon overflow-hidden sunpanel w-[70px] h-[70px] mx-auto"
+        class="item-card-small-icon overflow-hidden wangshu w-[70px] h-[70px] mx-auto"
         :class="propClass"
         :style="{ backgroundColor: backgroundColor ?? defaultBackground }"
       >

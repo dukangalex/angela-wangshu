@@ -14,8 +14,8 @@
 2. 生成的商店上传包路径：
    - `browser-extension/wangshu-extension-v1.0.0.zip`（与仓库 `public/wangshu-extension.zip` 内容一致）
 3. 商店规范宣传图（无透明通道 24-bit RGB PNG）：
-   - `browser-extension/store-assets/screenshot-1-quick-add-1280x800.png`（1280×800，快捷添加界面）
-   - `browser-extension/store-assets/screenshot-2-sync-bookmarks-1280x800.png`（1280×800，同步收藏夹界面）
+   - `browser-extension/store-assets/screenshot-1-home-1280x800.png`（1280×800，望舒主页）
+   - `browser-extension/store-assets/screenshot-2-login-1280x800.png`（1280×800，望舒登录页）
    - `browser-extension/store-assets/promo-small-440x280.png`（440×280，小尺寸宣传图块）
    - Chrome 商店图标：`browser-extension/public/icons/icon-128.png`（128×128）
    - Edge 商店图标：`browser-extension/store-assets/logo-300x300.png`（300×300）

@@ -680,7 +680,7 @@ func TestSiteIconCandidatesPreviewDownload(t *testing.T) {
 	u1 := models.User{Username: "u_siteicon", Name: "USiteIcon", Status: 1, Role: 2}
 	db.Create(&u1)
 
-	safeSVG := `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="24" fill="#0F766E"/></svg>`
+	safeSVG := `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="24" fill="#1E40AF"/></svg>`
 	unsafeSVG := `<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`
 	// 最小合法 1x1 PNG 魔数头
 	validPNG := []byte{
@@ -2451,10 +2451,10 @@ func TestIgoutuMonoPNGDetectionAndDownload(t *testing.T) {
 	}
 }
 
-func TestImportOriginalSunPanelFormatCompat(t *testing.T) {
+func TestImportLegacyFormatCompat(t *testing.T) {
 	db, _ := setupPanelTestEnv(t)
 
-	u := models.User{Username: "u_sunpanel_compat", Name: "SunPanelUser", Status: 1, Role: 2}
+	u := models.User{Username: "u_legacy_compat", Name: "LegacyUser", Status: 1, Role: 2}
 	if err := db.Create(&u).Error; err != nil {
 		t.Fatalf("create user failed: %v", err)
 	}
@@ -2465,7 +2465,7 @@ func TestImportOriginalSunPanelFormatCompat(t *testing.T) {
 	r.POST("/addMultiple", iconAPI.AddMultiple)
 	r.POST("/getListWithGroups", iconAPI.GetListWithGroups)
 
-	// 1. 模拟原版 Sun-Panel v1.5+ / v2.0 导出结构：无 groupType/icon，含 cardStyle、cardType、expandParam、lanUrl、itemType=3 残留脏 src、BuiltInApp 空 url
+	// 1. 模拟旧版 v1.5+ / v2.0 导出结构：无 groupType/icon，含 cardStyle、cardType、expandParam、lanUrl、itemType=3 残留脏 src、BuiltInApp 空 url
 	sunPanelOverwriteBody, _ := json.Marshal(map[string]any{
 		"groups": []map[string]any{
 			{
@@ -2483,7 +2483,7 @@ func TestImportOriginalSunPanelFormatCompat(t *testing.T) {
 						"sort":            1,
 						"url":             "https://nas.example.com:5001",
 						"lanUrl":          "http://192.168.1.10:5000",
-						"description":     "原版 Sun-Panel 双链接",
+						"description":     "旧版双链接",
 						"openMethod":      2,
 						"cardType":        1,
 						"backgroundColor": "#2a2a2a6b",
@@ -2542,7 +2542,7 @@ func TestImportOriginalSunPanelFormatCompat(t *testing.T) {
 		} `json:"data"`
 	}
 	if err := json.Unmarshal(wOver.Body.Bytes(), &overResp); err != nil || overResp.Code != 0 || overResp.Data.Groups != 1 || overResp.Data.Items != 3 {
-		t.Fatalf("sun-panel importOverwrite failed: %s", wOver.Body.String())
+		t.Fatalf("legacy importOverwrite failed: %s", wOver.Body.String())
 	}
 
 	// 2. 读回校验：分组默认归入 website 且补齐默认图标；lanUrl 自动转为附加链接；itemType=3 脏 src 已清除

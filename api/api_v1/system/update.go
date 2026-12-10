@@ -20,11 +20,11 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"sync/atomic"
+	"time"
 	"wangshu/api/api_v1/common/apiReturn"
 	"wangshu/global"
 	"wangshu/lib/cmn"
-	"sync/atomic"
-	"time"
 
 	"github.com/gin-gonic/gin"
 )
@@ -110,7 +110,7 @@ func newDefaultUpdateDeps() updateDeps {
 			return runtime.GOARCH
 		},
 		apiURL: func() string {
-			if v := strings.TrimSpace(cmn.GetenvFirst("WANGSHU_UPDATE_API_URL", "ANGE_UPDATE_API_URL")); v != "" {
+			if v := strings.TrimSpace(os.Getenv("WANGSHU_UPDATE_API_URL")); v != "" {
 				return v
 			}
 			return defaultUpdateAPIURL

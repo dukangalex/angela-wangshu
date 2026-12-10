@@ -12,8 +12,8 @@ import (
 	"path"
 	"strconv"
 	"strings"
-	"wangshu/assets"
 	"time"
+	"wangshu/assets"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -264,14 +264,4 @@ func VerifyPassword(storedHash, plain string) (matched bool, needsUpgrade bool) 
 		return true, true
 	}
 	return false, false
-}
-
-// GetenvFirst 按顺序返回第一个非空环境变量值；望舒环境变量改名后新名 WANGSHU_* 优先、旧名 ANGE_* 兼容读取。
-func GetenvFirst(names ...string) string {
-	for _, n := range names {
-		if v := os.Getenv(n); v != "" {
-			return v
-		}
-	}
-	return ""
 }

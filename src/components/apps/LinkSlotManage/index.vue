@@ -504,7 +504,7 @@ onBeforeUnmount(() => {
 }
 
 :global(.dark) .sp-ls-slot-badge {
-  color: #0a0d12;
+  color: #0A1120;
 }
 
 .sp-ls-meta-text {

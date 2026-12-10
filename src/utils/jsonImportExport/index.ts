@@ -3,8 +3,8 @@ import { formatDatePattern, normalizeNavigationUrl } from '@/utils/cmn'
 
 const VERSION = 1 // 当前配置文件版本
 const ALLOW_LOW_VERSION = 1 // 最小支持的配置文件版本号
-const APPNAME = 'Sun-Panel-Config'
-const SUN_PANEL_APPNAME_RE = /^sun-?panel(?:-config)?$/i
+const APPNAME = 'Wangshu-Config'
+const LEGACY_APPNAME_RE = /^sun-?panel(?:-config)?$/i
 const ICONIFY_NAME_RE = /^[a-z0-9-]+:[a-z0-9_-]+$/i
 
 export class FormatError extends Error {
@@ -23,7 +23,7 @@ export class ConfigVersionLowError extends Error {
 
 export interface JsonStructure {
   version: number
-  appName: 'Sun-Panel-Config' | string
+  appName: 'Wangshu-Config' | string
   exportTime: string
   appVersion: string
   icons?: any
@@ -88,7 +88,7 @@ export function exportJson(appVersion?: string): ExportJsonResult {
         const url = URL.createObjectURL(blob)
         const link = document.createElement('a')
         link.href = url
-        link.download = `Wangshu-Data-${formatDatePattern(new Date(), 'YYYYMMDDHHmm')}.sun-panel.json`
+        link.download = `Wangshu-Data-${formatDatePattern(new Date(), 'YYYYMMDDHHmm')}.wangshu.json`
         link.click()
         setTimeout(() => URL.revokeObjectURL(url), 1000)
       }
@@ -261,7 +261,7 @@ export function normalizeImportedExtraLinks(links?: unknown): Panel.ItemExtraLin
       title: toStringSafe(lk.title).trim(),
       url: normalizeImportedUrl(lk.url),
     }))
-  // 返回空数组时回退为 undefined，确保仅含 lanUrl 的旧 Sun-Panel 备份可自动转为附加链接
+  // 返回空数组时回退为 undefined，确保仅含 lanUrl 的旧版备份可自动转为附加链接
   return cleaned.length > 0 ? cleaned : undefined
 }
 
@@ -383,13 +383,13 @@ function transformJson(jsonData: any): JsonStructure | null {
     && 'appVersion' in jsonData
     && 'md5' in jsonData
   )
-  const isSunPanelRelaxed = (
+  const isLegacyRelaxed = (
     typeof jsonData.appName === 'string'
-    && SUN_PANEL_APPNAME_RE.test(jsonData.appName.trim())
+    && LEGACY_APPNAME_RE.test(jsonData.appName.trim())
     && Array.isArray(jsonData.icons)
   )
 
-  if (!hasStandardKeys && !isSunPanelRelaxed)
+  if (!hasStandardKeys && !isLegacyRelaxed)
     return null
 
   const parsedVersion = 'version' in jsonData ? toFiniteNumber(jsonData.version) : VERSION

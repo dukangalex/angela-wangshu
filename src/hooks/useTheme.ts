@@ -24,7 +24,7 @@ export function computeGlobalRadiusTokens(enabled?: boolean, rawPx?: number): Co
     return { base: 0, lg: 0, sm: 0, xs: 0, pill: 0 }
 
   const parsed = Number(rawPx)
-  const base = Number.isFinite(parsed) ? Math.max(0, Math.min(30, Math.round(parsed))) : 16
+  const base = Number.isFinite(parsed) ? Math.max(0, Math.min(30, Math.round(parsed))) : 18
   if (base === 0)
     return { base: 0, lg: 0, sm: 0, xs: 0, pill: 0 }
 
@@ -61,12 +61,12 @@ export function useTheme() {
     const r = radiusTokens.value
     const dark = isDark.value
 
-    const accent = dark ? '#2DD4BF' : '#0F766E'
-    const accentHover = dark ? '#5EEAD4' : '#115E59'
-    const accentPressed = dark ? '#14B8A6' : '#134E4A'
-    const surface = dark ? '#1E2530' : '#FFFFFF'
-    const subtle = dark ? '#283140' : '#E3E7EF'
-    const border = dark ? 'rgba(255, 255, 255, 0.14)' : '#D5DCE6'
+    const accent = dark ? '#9DBFEA' : '#1E40AF'
+    const accentHover = dark ? '#C3D7F5' : '#1E3A8A'
+    const accentPressed = dark ? '#5B84C4' : '#172554'
+    const surface = dark ? '#16213A' : '#FFFFFF'
+    const subtle = dark ? '#1F2C47' : '#E6ECF5'
+    const border = dark ? 'rgba(255, 255, 255, 0.14)' : '#D2DCEC'
     const textPrimary = dark ? '#F3F6FA' : '#111827'
     const textSecondary = dark ? '#A8B3C4' : '#4B5563'
     const textMuted = dark ? '#7B8798' : '#6B7280'
@@ -82,7 +82,7 @@ export function useTheme() {
 
     return {
       common: {
-        fontFamily: 'Geist, Satoshi, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", Geist, sans-serif',
         fontFamilyMono: '"Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace',
         primaryColor: accent,
         primaryColorHover: accentHover,
@@ -94,7 +94,7 @@ export function useTheme() {
         successColor: dark ? '#4ADE80' : '#15803D',
         warningColor: dark ? '#FBBF24' : '#B45309',
         errorColor: dark ? '#F87171' : '#B91C1C',
-        bodyColor: dark ? '#0A0D12' : '#E2E8F0',
+        bodyColor: dark ? '#0A1120' : '#E4EAF4',
         cardColor: surface,
         modalColor: surface,
         popoverColor: surface,
@@ -145,23 +145,23 @@ export function useTheme() {
         borderRadiusSmall: radiusSm,
         borderRadiusMedium: radiusSm,
         borderRadiusLarge: radiusSm,
-        borderHover: `1px solid ${dark ? 'rgba(45, 212, 191, 0.55)' : 'rgba(15, 118, 110, 0.56)'}`,
+        borderHover: `1px solid ${dark ? 'rgba(157, 191, 234, 0.55)' : 'rgba(30, 64, 175, 0.56)'}`,
         borderPressed: `1px solid ${accentPressed}`,
         borderFocus: `1px solid ${accent}`,
         textColorHover: accent,
         textColorPressed: accentPressed,
         textColorFocus: accent,
-        colorPrimary: '#0F766E',
-        colorHoverPrimary: dark ? '#138A80' : '#115E59',
-        colorPressedPrimary: dark ? '#0D645D' : '#134E4A',
-        colorFocusPrimary: dark ? '#138A80' : '#115E59',
-        colorDisabledPrimary: '#0F766E',
-        borderPrimary: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 118, 110, 0.24)',
-        borderHoverPrimary: dark ? '1px solid rgba(45, 212, 191, 0.28)' : '1px solid rgba(15, 118, 110, 0.42)',
-        borderPressedPrimary: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 118, 110, 0.42)',
-        borderFocusPrimary: dark ? '1px solid rgba(45, 212, 191, 0.36)' : '1px solid rgba(15, 118, 110, 0.52)',
-        borderDisabledPrimary: dark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(15, 118, 110, 0.2)',
-        rippleColorPrimary: dark ? 'rgba(45, 212, 191, 0.22)' : 'rgba(15, 118, 110, 0.22)',
+        colorPrimary: '#1E40AF',
+        colorHoverPrimary: dark ? '#2A4FA3' : '#1E3A8A',
+        colorPressedPrimary: dark ? '#1E3A8A' : '#172554',
+        colorFocusPrimary: dark ? '#2A4FA3' : '#1E3A8A',
+        colorDisabledPrimary: '#1E40AF',
+        borderPrimary: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(30, 64, 175, 0.24)',
+        borderHoverPrimary: dark ? '1px solid rgba(157, 191, 234, 0.28)' : '1px solid rgba(30, 64, 175, 0.42)',
+        borderPressedPrimary: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(30, 64, 175, 0.42)',
+        borderFocusPrimary: dark ? '1px solid rgba(157, 191, 234, 0.36)' : '1px solid rgba(30, 64, 175, 0.52)',
+        borderDisabledPrimary: dark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(30, 64, 175, 0.2)',
+        rippleColorPrimary: dark ? 'rgba(157, 191, 234, 0.22)' : 'rgba(30, 64, 175, 0.22)',
         textColorPrimary: dark ? '#F4F4F5' : '#FFFFFF',
         textColorHoverPrimary: '#FFFFFF',
         textColorPressedPrimary: dark ? '#F4F4F5' : '#FFFFFF',
@@ -175,17 +175,17 @@ export function useTheme() {
         textColorGhostHoverPrimary: accentHover,
         textColorGhostPressedPrimary: accentPressed,
         textColorGhostFocusPrimary: accentHover,
-        colorInfo: '#0F766E',
-        colorHoverInfo: dark ? '#138A80' : '#115E59',
-        colorPressedInfo: dark ? '#0D645D' : '#134E4A',
-        colorFocusInfo: dark ? '#138A80' : '#115E59',
-        colorDisabledInfo: '#0F766E',
-        borderInfo: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 118, 110, 0.24)',
-        borderHoverInfo: dark ? '1px solid rgba(45, 212, 191, 0.28)' : '1px solid rgba(15, 118, 110, 0.42)',
-        borderPressedInfo: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 118, 110, 0.42)',
-        borderFocusInfo: dark ? '1px solid rgba(45, 212, 191, 0.36)' : '1px solid rgba(15, 118, 110, 0.52)',
-        borderDisabledInfo: dark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(15, 118, 110, 0.2)',
-        rippleColorInfo: dark ? 'rgba(45, 212, 191, 0.22)' : 'rgba(15, 118, 110, 0.22)',
+        colorInfo: '#1E40AF',
+        colorHoverInfo: dark ? '#2A4FA3' : '#1E3A8A',
+        colorPressedInfo: dark ? '#1E3A8A' : '#172554',
+        colorFocusInfo: dark ? '#2A4FA3' : '#1E3A8A',
+        colorDisabledInfo: '#1E40AF',
+        borderInfo: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(30, 64, 175, 0.24)',
+        borderHoverInfo: dark ? '1px solid rgba(157, 191, 234, 0.28)' : '1px solid rgba(30, 64, 175, 0.42)',
+        borderPressedInfo: dark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(30, 64, 175, 0.42)',
+        borderFocusInfo: dark ? '1px solid rgba(157, 191, 234, 0.36)' : '1px solid rgba(30, 64, 175, 0.52)',
+        borderDisabledInfo: dark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(30, 64, 175, 0.2)',
+        rippleColorInfo: dark ? 'rgba(157, 191, 234, 0.22)' : 'rgba(30, 64, 175, 0.22)',
         textColorInfo: dark ? '#F4F4F5' : '#FFFFFF',
         textColorHoverInfo: '#FFFFFF',
         textColorPressedInfo: dark ? '#F4F4F5' : '#FFFFFF',
@@ -261,8 +261,8 @@ export function useTheme() {
         closeSize: '28px',
         closeIconSize: '16px',
         closeBorderRadius: radiusXs,
-        closeColorHover: dark ? 'rgba(45, 212, 191, 0.15)' : 'rgba(15, 118, 110, 0.10)',
-        closeColorPressed: dark ? 'rgba(45, 212, 191, 0.24)' : 'rgba(15, 118, 110, 0.18)',
+        closeColorHover: dark ? 'rgba(157, 191, 234, 0.15)' : 'rgba(30, 64, 175, 0.10)',
+        closeColorPressed: dark ? 'rgba(157, 191, 234, 0.24)' : 'rgba(30, 64, 175, 0.18)',
         closeIconColor: textSecondary,
         closeIconColorHover: accent,
         closeIconColorPressed: accentPressed,
@@ -280,8 +280,8 @@ export function useTheme() {
         closeIconSize: '16px',
         closeMargin: '14px 16px 0 0',
         closeBorderRadius: radiusXs,
-        closeColorHover: dark ? 'rgba(45, 212, 191, 0.15)' : 'rgba(15, 118, 110, 0.10)',
-        closeColorPressed: dark ? 'rgba(45, 212, 191, 0.24)' : 'rgba(15, 118, 110, 0.18)',
+        closeColorHover: dark ? 'rgba(157, 191, 234, 0.15)' : 'rgba(30, 64, 175, 0.10)',
+        closeColorPressed: dark ? 'rgba(157, 191, 234, 0.24)' : 'rgba(30, 64, 175, 0.18)',
         closeIconColor: textSecondary,
         closeIconColorHover: accent,
         closeIconColorPressed: accentPressed,
@@ -303,9 +303,9 @@ export function useTheme() {
         color: surface,
         colorFocus: surface,
         border: `1px solid ${border}`,
-        borderHover: `1px solid ${dark ? 'rgba(45, 212, 191, 0.55)' : 'rgba(15, 118, 110, 0.56)'}`,
+        borderHover: `1px solid ${dark ? 'rgba(157, 191, 234, 0.55)' : 'rgba(30, 64, 175, 0.56)'}`,
         borderFocus: `1px solid ${accent}`,
-        boxShadowFocus: `0 0 0 2px ${dark ? 'rgba(45, 212, 191, 0.24)' : 'rgba(15, 118, 110, 0.18)'}`,
+        boxShadowFocus: `0 0 0 2px ${dark ? 'rgba(157, 191, 234, 0.24)' : 'rgba(30, 64, 175, 0.18)'}`,
         colorFocusError: fieldWarnBg,
         borderError: `1.5px solid ${fieldWarnColor}`,
         borderHoverError: `1.5px solid ${fieldWarnColor}`,
@@ -329,11 +329,11 @@ export function useTheme() {
             fontSizeLarge: '14.5px',
             color: surface,
             border: `1px solid ${border}`,
-            borderHover: `1px solid ${dark ? 'rgba(45, 212, 191, 0.55)' : 'rgba(15, 118, 110, 0.56)'}`,
+            borderHover: `1px solid ${dark ? 'rgba(157, 191, 234, 0.55)' : 'rgba(30, 64, 175, 0.56)'}`,
             borderActive: `1px solid ${accent}`,
             borderFocus: `1px solid ${accent}`,
-            boxShadowActive: `0 0 0 2px ${dark ? 'rgba(45, 212, 191, 0.24)' : 'rgba(15, 118, 110, 0.18)'}`,
-            boxShadowFocus: `0 0 0 2px ${dark ? 'rgba(45, 212, 191, 0.24)' : 'rgba(15, 118, 110, 0.18)'}`,
+            boxShadowActive: `0 0 0 2px ${dark ? 'rgba(157, 191, 234, 0.24)' : 'rgba(30, 64, 175, 0.18)'}`,
+            boxShadowFocus: `0 0 0 2px ${dark ? 'rgba(157, 191, 234, 0.24)' : 'rgba(30, 64, 175, 0.18)'}`,
             colorActiveError: fieldWarnBg,
             borderError: `1.5px solid ${fieldWarnColor}`,
             borderHoverError: `1.5px solid ${fieldWarnColor}`,
@@ -398,13 +398,13 @@ export function useTheme() {
         itemFontSizeMedium: '13px',
         itemBorderRadius: radiusXs,
         itemBorder: `1px solid ${border}`,
-        itemBorderHover: `1px solid ${dark ? 'rgba(45, 212, 191, 0.55)' : 'rgba(15, 118, 110, 0.56)'}`,
+        itemBorderHover: `1px solid ${dark ? 'rgba(157, 191, 234, 0.55)' : 'rgba(30, 64, 175, 0.56)'}`,
         itemBorderActive: `1px solid ${accent}`,
         itemBorderDisabled: `1px solid ${border}`,
         itemColor: surface,
         itemColorHover: surface,
-        itemColorActive: dark ? 'rgba(45, 212, 191, 0.15)' : 'rgba(15, 118, 110, 0.10)',
-        itemColorActiveHover: dark ? 'rgba(45, 212, 191, 0.22)' : 'rgba(15, 118, 110, 0.15)',
+        itemColorActive: dark ? 'rgba(157, 191, 234, 0.15)' : 'rgba(30, 64, 175, 0.10)',
+        itemColorActiveHover: dark ? 'rgba(157, 191, 234, 0.22)' : 'rgba(30, 64, 175, 0.15)',
         itemColorDisabled: subtle,
         itemTextColor: textSecondary,
         itemTextColorHover: textPrimary,
@@ -414,7 +414,7 @@ export function useTheme() {
         buttonColorHover: surface,
         buttonColorPressed: subtle,
         buttonBorder: `1px solid ${border}`,
-        buttonBorderHover: `1px solid ${dark ? 'rgba(45, 212, 191, 0.55)' : 'rgba(15, 118, 110, 0.56)'}`,
+        buttonBorderHover: `1px solid ${dark ? 'rgba(157, 191, 234, 0.55)' : 'rgba(30, 64, 175, 0.56)'}`,
         buttonBorderPressed: `1px solid ${accentPressed}`,
         buttonIconColor: textSecondary,
         buttonIconColorHover: accent,

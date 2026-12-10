@@ -18,13 +18,13 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 	"wangshu/api/api_v1/common/apiReturn"
 	"wangshu/api/api_v1/common/base"
 	"wangshu/global"
 	"wangshu/lib/siteFavicon"
 	"wangshu/models"
 	"wangshu/models/datatype"
-	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -1120,7 +1120,7 @@ func (a *ItemIcon) ExportBackupZip(c *gin.Context) {
 	manifest := backupManifest{
 		Version:    backupManifestVersion,
 		Format:     backupFormatTag,
-		AppName:    "Sun-Panel-Config",
+		AppName:    "Wangshu-Config",
 		ExportTime: now.Format("2006-01-02 15:04:05"),
 		AppVersion: appVersion,
 		Icons:      exportGroups,
@@ -1297,7 +1297,7 @@ func validateAndRewriteUserConfig(cfg *backupUserConfig, urlRewriteMap map[strin
 	return panelJSON, hasPanel, searchJSON, hasSearch, nil
 }
 
-// ImportBackupZip 接收本面板导出的 ZIP 备份包（也兼容手动打包的原 Sun-Panel JSON + uploads/），安全校验后还原图片、分组条目与面板背景样式。
+// ImportBackupZip 接收本面板导出的 ZIP 备份包（也兼容手动打包的旧版 JSON + uploads/），安全校验后还原图片、分组条目与面板背景样式。
 func (a *ItemIcon) ImportBackupZip(c *gin.Context) {
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxBackupZipUploadBytes)
 	userInfo, _ := base.GetCurrentUserInfo(c)
@@ -1406,7 +1406,7 @@ func (a *ItemIcon) ImportBackupZip(c *gin.Context) {
 			configEntry = zf
 			continue
 		}
-		// 兼容根目录仅含单个 *.sun-panel.json / *.json（手工打包原 Sun-Panel 备份）
+		// 兼容根目录仅含单个 *.sun-panel.json / *.json（手工打包旧版备份）
 		if configEntry == nil && !strings.Contains(cleanName, "/") && strings.HasSuffix(strings.ToLower(cleanName), ".json") {
 			configEntry = zf
 			continue

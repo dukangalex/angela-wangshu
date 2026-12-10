@@ -154,7 +154,7 @@
 
   function renderDomToast(message, actionText, onAction) {
     try {
-      var old = document.getElementById('ange-ext-bridge-toast')
+      var old = document.getElementById('wangshu-ext-bridge-toast')
       if (old && old.parentNode) {
         old.parentNode.removeChild(old)
       }
@@ -170,11 +170,11 @@
         ? (isDark ? 'var(--sp-ink,#F3F6FA)' : 'var(--sp-ink,#111827)')
         : (isDark ? 'var(--sp-control-ink,#F3F6FA)' : 'var(--sp-control-ink,#111827)')
       var borderColor = hasSolidBackdrop
-        ? (isDark ? 'var(--sp-border,rgba(255,255,255,0.14))' : 'var(--sp-border,#D5DCE6)')
+        ? (isDark ? 'var(--sp-border,rgba(255,255,255,0.14))' : 'var(--sp-border,#D2DCEC)')
         : (isDark ? 'var(--sp-control-border,rgba(255,255,255,0.14))' : 'var(--sp-control-border,rgba(17,24,39,0.10))')
 
       var el = document.createElement('div')
-      el.id = 'ange-ext-bridge-toast'
+      el.id = 'wangshu-ext-bridge-toast'
       el.setAttribute('role', 'status')
       el.style.cssText = [
         'position:fixed',
@@ -258,8 +258,8 @@
           'font-weight:500',
           'flex-shrink:0',
           isDark
-            ? 'background:var(--sp-accent-tint,rgba(45,212,191,0.15));color:var(--sp-accent,#2DD4BF)'
-            : 'background:var(--sp-accent-tint,rgba(15,118,110,0.10));color:var(--sp-accent,#0F766E)',
+            ? 'background:var(--sp-accent-tint,rgba(157,191,234,0.15));color:var(--sp-accent,#9DBFEA)'
+            : 'background:var(--sp-accent-tint,rgba(30,64,175,0.10));color:var(--sp-accent,#1E40AF)',
         ].join(';')
         btn.addEventListener('click', function () {
           onAction()

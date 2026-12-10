@@ -297,7 +297,7 @@ function isLikelyPanelTabForInject(tab: chrome.tabs.Tab, knownOrigins: ReadonlyS
   if (tab.active)
     return true
   const title = (tab.title || '').toLowerCase()
-  if (title.includes('wangshu') || title.includes('sun-panel'))
+  if (title.includes('wangshu') || title.includes('望舒'))
     return true
   try {
     const parsed = new URL(tab.url)

@@ -82,7 +82,6 @@ Port precedence: `-port` flag > `WANGSHU_PORT` environment variable > `conf/conf
 | `-web-dir` | `WANGSHU_WEB_DIR` | External frontend directory (overrides embedded UI) | auto-detect |
 | `-log-file` | `WANGSHU_LOG_FILE` | Write rolling log file | `true` |
 
-Legacy environment variable names (`ANGE_PORT`, `ANGE_HOST`, `ANGE_DATA_DIR`, `ANGE_WEB_DIR`, `ANGE_LOG_FILE`, etc.) are still read for compatibility, with the new names taking precedence; use `WANGSHU_*` for new deployments.
 
 See `conf/conf.example.ini` for the rest (database driver, cache, trusted proxies, online icon search switch, etc.).
 

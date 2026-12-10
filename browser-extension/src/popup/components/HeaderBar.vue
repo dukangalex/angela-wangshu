@@ -97,24 +97,10 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', handleClickOutsi
         :title="session ? `${session.origin} (${session.username})` : t('brand')"
         @click="session ? toggleBrandMenu() : undefined"
       >
-        <!-- Wangshu 官方矢量 Logo（对齐 public/favicon.svg，月牙星标同步主站） -->
+        <!-- Wangshu 官方矢量 Logo（对齐 public/favicon.svg，舵轮标同步主站） -->
         <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 512 512" fill="none">
-            <defs>
-              <linearGradient id="wangshu-ext-teal" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#14B8A6" />
-                <stop offset="48%" stop-color="#0F766E" />
-                <stop offset="100%" stop-color="#115E59" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M392 78Q404 116 442 128Q404 140 392 178Q380 140 342 128Q380 116 392 78Z"
-              :fill="effectiveDark ? '#5EEAD4' : '#14B8A6'"
-            />
-            <path
-              d="M364.0 388.6A176 176 0 1 1 146.7 112.7A206 206 0 1 0 364.0 388.6Z"
-              fill="url(#wangshu-ext-teal)"
-            />
+            <defs><linearGradient id="wangshu-ext-helm" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5B84C4"/><stop offset="52%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#172554"/></linearGradient></defs><g stroke="url(#wangshu-ext-helm)" stroke-width="30" stroke-linecap="round"><line x1="256" y1="256" x2="462.0" y2="256.0"/><circle cx="462.0" cy="256.0" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="401.7" y2="401.7"/><circle cx="401.7" cy="401.7" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="256.0" y2="462.0"/><circle cx="256.0" cy="462.0" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="110.3" y2="401.7"/><circle cx="110.3" cy="401.7" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="50.0" y2="256.0"/><circle cx="50.0" cy="256.0" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="110.3" y2="110.3"/><circle cx="110.3" cy="110.3" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="256.0" y2="50.0"/><circle cx="256.0" cy="50.0" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/><line x1="256" y1="256" x2="401.7" y2="110.3"/><circle cx="401.7" cy="110.3" r="27" fill="url(#wangshu-ext-helm)" stroke="none"/></g><circle cx="256" cy="256" r="148" fill="none" stroke="url(#wangshu-ext-helm)" stroke-width="36"/><circle cx="256" cy="256" r="41" fill="none" stroke="url(#wangshu-ext-helm)" stroke-width="30"/>
           </svg>
         </span>
         <span class="brand-text">

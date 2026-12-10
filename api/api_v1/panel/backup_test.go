@@ -61,7 +61,7 @@ func makeMultipartZipReq(t *testing.T, urlPath string, zipBytes []byte, fields m
 	return req
 }
 
-func TestImportAppendPreservesOriginalSunPanelGroupOrder(t *testing.T) {
+func TestImportAppendPreservesLegacyGroupOrder(t *testing.T) {
 	db, _ := setupPanelTestEnv(t)
 
 	u := models.User{Username: "u_append_order", Name: "AppendOrder", Status: 1, Role: 2}
@@ -80,7 +80,7 @@ func TestImportAppendPreservesOriginalSunPanelGroupOrder(t *testing.T) {
 	r.POST("/importAppend", iconAPI.ImportAppend)
 	r.POST("/getListWithGroups", iconAPI.GetListWithGroups)
 
-	// 模拟原 Sun-Panel 因 Promise.all 乱序导出的 3 个分组 + 同为 sort=99999 的条目
+	// 模拟旧版因 Promise.all 乱序导出的 3 个分组 + 同为 sort=99999 的条目
 	payload, _ := json.Marshal(map[string]any{
 		"groups": []map[string]any{
 			{
@@ -436,7 +436,7 @@ func TestImportAppendSkipsExistingByFullDomain(t *testing.T) {
 		UserId:          u.ID,
 	})
 	db.Create(&models.ItemIcon{
-		Title:           "AnGe Panel",
+		Title:           "Wangshu",
 		Url:             "http://192.168.3.21:3005/",
 		OpenMethod:      2,
 		Sort:            2,
@@ -553,7 +553,7 @@ func TestBackupZipImportSecurityRejections(t *testing.T) {
 	r := newTestRouterWithUser(u)
 	r.POST("/backup/import", iconAPI.ImportBackupZip)
 
-	validManifest := `{"version":2,"format":"wangshu-backup","appName":"Sun-Panel-Config","icons":[{"title":"T","sort":1,"children":[]}]}`
+	validManifest := `{"version":2,"format":"wangshu-backup","appName":"Wangshu-Config","icons":[{"title":"T","sort":1,"children":[]}]}`
 
 	cases := []struct {
 		name  string
@@ -583,7 +583,7 @@ func TestBackupZipImportSecurityRejections(t *testing.T) {
 		{
 			name: "javascript url in backgroundImageSrc",
 			files: map[string][]byte{
-				"backup.json": []byte(`{"version":2,"format":"wangshu-backup","appName":"Sun-Panel-Config","icons":[{"title":"T","sort":1,"children":[]}],"userConfig":{"panel":{"backgroundImageSrc":"javascript:alert(1)"}}}`),
+				"backup.json": []byte(`{"version":2,"format":"wangshu-backup","appName":"Wangshu-Config","icons":[{"title":"T","sort":1,"children":[]}],"userConfig":{"panel":{"backgroundImageSrc":"javascript:alert(1)"}}}`),
 			},
 		},
 	}

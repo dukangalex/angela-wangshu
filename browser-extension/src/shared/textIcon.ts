@@ -3,7 +3,7 @@ import { extractDomainParts, extractItemDomainKey } from './url'
 
 /** 符合 Wangshu Swiss Editorial 克制审美的 8 色低饱和文字图标色板（禁用 AI 紫） */
 const TEXT_ICON_PALETTE = [
-  '#0F766E', // Architectural Deep Teal
+  '#1E40AF', // Architectural Deep Teal
   '#1E3A5F', // Slate Navy
   '#334155', // Charcoal Slate
   '#0369A1', // Deep Cerulean

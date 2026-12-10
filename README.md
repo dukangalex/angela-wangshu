@@ -82,7 +82,6 @@ docker run -d --name wangshu --restart=unless-stopped \
 | `-web-dir` | `WANGSHU_WEB_DIR` | 外部前端目录（存在时覆盖内嵌前端） | 自动探测 |
 | `-log-file` | `WANGSHU_LOG_FILE` | 是否写滚动日志文件 | `true` |
 
-旧版环境变量名（`ANGE_PORT`、`ANGE_HOST`、`ANGE_DATA_DIR`、`ANGE_WEB_DIR`、`ANGE_LOG_FILE` 等）仍可兼容读取，新名优先；新部署请用 `WANGSHU_*`。
 
 其余配置见 `conf/conf.example.ini`（数据库驱动、缓存、可信反代、在线图标搜索开关等）。
 

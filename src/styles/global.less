@@ -1,21 +1,21 @@
 :root {
   color-scheme: light;
   /* Swiss Editorial Studio — Crisp Light Hierarchy (Calibrated Stone Canvas + Pure Paper Surfaces) */
-  --sp-canvas: #E2E8F0;
+  --sp-canvas: #E4EAF4;
   --sp-surface: #FFFFFF;
-  --sp-subtle: #E3E7EF;
-  --sp-border: #D5DCE6;
-  --sp-border-strong: #BCC6D4;
-  --sp-hover-border: rgba(15, 118, 110, 0.56);
-  --sp-hover-ring: rgba(15, 118, 110, 0.20);
+  --sp-subtle: #E6ECF5;
+  --sp-border: #D2DCEC;
+  --sp-border-strong: #B4C3DA;
+  --sp-hover-border: rgba(30, 64, 175, 0.56);
+  --sp-hover-ring: rgba(30, 64, 175, 0.20);
   --sp-ink: #111827;
   --sp-ink-secondary: #4B5563;
   --sp-ink-muted: #6B7280;
-  --sp-accent: #0F766E;
-  --sp-accent-hover: #115E59;
-  --sp-accent-pressed: #134E4A;
-  --sp-accent-tint: rgba(15, 118, 110, 0.10);
-  --sp-accent-ring: rgba(15, 118, 110, 0.24);
+  --sp-accent: #1E40AF;
+  --sp-accent-hover: #1E3A8A;
+  --sp-accent-pressed: #172554;
+  --sp-accent-tint: rgba(30, 64, 175, 0.10);
+  --sp-accent-ring: rgba(30, 64, 175, 0.24);
   --sp-emerald: #15803D;
   --sp-amber: #B45309;
   --sp-crimson: #B91C1C;
@@ -30,21 +30,21 @@
   /* Unified Control Surface defaults (Light: #FFFFFF @ 40% opacity / 60% transparency, hover 70% opacity / 30% transparency, synced dynamically by useTheme.ts) */
   --sp-control-bg: rgba(255, 255, 255, 0.4);
   --sp-control-bg-hover: rgba(255, 255, 255, 0.7);
-  --sp-control-blur: blur(12px);
-  --sp-floating-blur: blur(12px);
-  --sp-control-border: #D5DCE6;
+  --sp-control-blur: blur(20px) saturate(180%);
+  --sp-floating-blur: blur(20px) saturate(180%);
+  --sp-control-border: #D2DCEC;
   --sp-control-ink: #111827;
   --sp-control-ink-secondary: #4B5563;
   --sp-control-subtle: rgba(15, 23, 42, 0.06);
   --sp-control-rest-shadow: none;
-  --sp-control-hover-glow: inset 0 0 0 1px rgba(15, 118, 110, 0.56), 0 0 14px rgba(15, 118, 110, 0.24), 0 0 4px rgba(15, 118, 110, 0.16);
-  --sp-control-focus-glow: inset 0 0 0 1px rgba(15, 118, 110, 0.56), 0 0 16px rgba(15, 118, 110, 0.32), 0 0 5px rgba(15, 118, 110, 0.20);
+  --sp-control-hover-glow: inset 0 0 0 1px rgba(30, 64, 175, 0.56), 0 0 14px rgba(30, 64, 175, 0.24), 0 0 4px rgba(30, 64, 175, 0.16);
+  --sp-control-focus-glow: inset 0 0 0 1px rgba(30, 64, 175, 0.56), 0 0 16px rgba(30, 64, 175, 0.32), 0 0 5px rgba(30, 64, 175, 0.20);
   --sp-tooltip-bg: rgba(255, 255, 255, 0.7);
   --sp-tooltip-ink: #111827;
-  --sp-tooltip-border: #D5DCE6;
+  --sp-tooltip-border: #D2DCEC;
   --sp-icon-surface-bg: rgba(255, 255, 255, 0.4);
   --sp-icon-surface-bg-hover: rgba(255, 255, 255, 0.7);
-  --sp-icon-surface-blur: blur(12px);
+  --sp-icon-surface-blur: blur(20px) saturate(180%);
   --sp-icon-surface-ink: #111827;
   --sp-icon-surface-ink-secondary: #4B5563;
   --sp-icon-slot-bg: rgba(15, 23, 42, 0.05);
@@ -52,15 +52,15 @@
   --sp-icon-skeleton-bg-end: rgba(255, 255, 255, 0.24);
   --sp-search-surface-bg: rgba(255, 255, 255, 0.4);
   --sp-search-surface-bg-hover: rgba(255, 255, 255, 0.7);
-  --sp-search-surface-blur: blur(12px);
+  --sp-search-surface-blur: blur(20px) saturate(180%);
   --sp-search-surface-ink: #111827;
   --sp-search-surface-ink-muted: #6B7280;
-  --sp-search-surface-border: #D5DCE6;
+  --sp-search-surface-border: #D2DCEC;
   --sp-search-surface-subtle: rgba(15, 23, 42, 0.06);
   --sp-tabs-surface-bg: rgba(255, 255, 255, 0.4);
   --sp-tabs-surface-bg-hover: rgba(255, 255, 255, 0.7);
-  --sp-tabs-surface-blur: blur(12px);
-  --sp-tabs-surface-border: #D5DCE6;
+  --sp-tabs-surface-blur: blur(20px) saturate(180%);
+  --sp-tabs-surface-border: #D2DCEC;
   --sp-tabs-surface-ink: #4B5563;
   --sp-tabs-surface-ink-hover: #111827;
   --sp-tabs-active-bg: rgba(255, 255, 255, 0.36);
@@ -68,10 +68,10 @@
   --sp-tabs-active-shadow: none;
 
   /* Global Border Radius System (synced dynamically by useTheme.ts) */
-  --sp-ui-radius: 16px;
-  --sp-ui-radius-lg: 20px;
-  --sp-ui-radius-sm: 13px;
-  --sp-ui-radius-xs: 11px;
+  --sp-ui-radius: 18px;
+  --sp-ui-radius-lg: 24px;
+  --sp-ui-radius-sm: 14px;
+  --sp-ui-radius-xs: 12px;
   --sp-ui-radius-pill: 999px;
   --sp-scrollbar-width: 10px;
   --sp-scrollbar-thumb: rgba(71, 85, 105, 0.45);
@@ -79,7 +79,7 @@
   accent-color: var(--sp-accent);
 
   /* Typography & Motion */
-  --sp-font-sans: 'Geist', 'Satoshi', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --sp-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', 'Geist', sans-serif;
   --sp-font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sp-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --sp-dur-fast: 160ms;
@@ -91,21 +91,21 @@
   --sp-scrollbar-thumb: rgba(148, 163, 184, 0.45);
   --sp-scrollbar-thumb-hover: rgba(148, 163, 184, 0.72);
   /* Deep Obsidian Canvas + Elevated Charcoal Surfaces + Crisp Rim Highlights */
-  --sp-canvas: #0A0D12;
-  --sp-surface: #1E2530;
-  --sp-subtle: #283140;
+  --sp-canvas: #0A1120;
+  --sp-surface: #16213A;
+  --sp-subtle: #1F2C47;
   --sp-border: rgba(255, 255, 255, 0.14);
   --sp-border-strong: rgba(255, 255, 255, 0.24);
-  --sp-hover-border: rgba(45, 212, 191, 0.55);
-  --sp-hover-ring: rgba(45, 212, 191, 0.22);
+  --sp-hover-border: rgba(157, 191, 234, 0.55);
+  --sp-hover-ring: rgba(157, 191, 234, 0.22);
   --sp-ink: #F3F6FA;
   --sp-ink-secondary: #A8B3C4;
   --sp-ink-muted: #7B8798;
-  --sp-accent: #2DD4BF;
-  --sp-accent-hover: #5EEAD4;
-  --sp-accent-pressed: #14B8A6;
-  --sp-accent-tint: rgba(45, 212, 191, 0.15);
-  --sp-accent-ring: rgba(45, 212, 191, 0.30);
+  --sp-accent: #9DBFEA;
+  --sp-accent-hover: #C3D7F5;
+  --sp-accent-pressed: #5B84C4;
+  --sp-accent-tint: rgba(157, 191, 234, 0.15);
+  --sp-accent-ring: rgba(157, 191, 234, 0.30);
   --sp-emerald: #4ADE80;
   --sp-amber: #FBBF24;
   --sp-crimson: #F87171;
@@ -117,11 +117,11 @@
   --sp-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --sp-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.62);
 
-  /* Unified Control Surface defaults (Dark: #1E2530 @ 40% opacity / 60% transparency, hover 70% opacity / 30% transparency) */
-  --sp-control-bg: rgba(30, 37, 48, 0.4);
-  --sp-control-bg-hover: rgba(30, 37, 48, 0.7);
-  --sp-control-blur: blur(12px);
-  --sp-floating-blur: blur(12px);
+  /* Unified Control Surface defaults (Dark: #16213A @ 40% opacity / 60% transparency, hover 70% opacity / 30% transparency) */
+  --sp-control-bg: rgba(22, 33, 58, 0.4);
+  --sp-control-bg-hover: rgba(22, 33, 58, 0.7);
+  --sp-control-blur: blur(20px) saturate(180%);
+  --sp-floating-blur: blur(20px) saturate(180%);
   --sp-control-border: rgba(255, 255, 255, 0.18);
   --sp-control-ink: #F3F6FA;
   --sp-control-ink-secondary: rgba(243, 246, 250, 0.76);
@@ -129,27 +129,27 @@
   --sp-control-rest-shadow: none;
   --sp-control-hover-glow: inset 0 0 0 1px rgba(254, 243, 199, 0.45), 0 0 12px rgba(254, 243, 199, 0.18), 0 0 4px rgba(254, 243, 199, 0.12);
   --sp-control-focus-glow: inset 0 0 0 1px rgba(254, 243, 199, 0.45), 0 0 14px rgba(254, 243, 199, 0.24), 0 0 5px rgba(254, 243, 199, 0.16);
-  --sp-tooltip-bg: rgba(30, 37, 48, 0.7);
+  --sp-tooltip-bg: rgba(22, 33, 58, 0.7);
   --sp-tooltip-ink: #F3F6FA;
   --sp-tooltip-border: rgba(255, 255, 255, 0.18);
-  --sp-icon-surface-bg: rgba(30, 37, 48, 0.4);
-  --sp-icon-surface-bg-hover: rgba(30, 37, 48, 0.7);
-  --sp-icon-surface-blur: blur(12px);
+  --sp-icon-surface-bg: rgba(22, 33, 58, 0.4);
+  --sp-icon-surface-bg-hover: rgba(22, 33, 58, 0.7);
+  --sp-icon-surface-blur: blur(20px) saturate(180%);
   --sp-icon-surface-ink: #F3F6FA;
   --sp-icon-surface-ink-secondary: rgba(243, 246, 250, 0.76);
   --sp-icon-slot-bg: rgba(255, 255, 255, 0.08);
-  --sp-icon-skeleton-bg: rgba(30, 37, 48, 0.4);
-  --sp-icon-skeleton-bg-end: rgba(30, 37, 48, 0.24);
-  --sp-search-surface-bg: rgba(30, 37, 48, 0.4);
-  --sp-search-surface-bg-hover: rgba(30, 37, 48, 0.7);
-  --sp-search-surface-blur: blur(12px);
+  --sp-icon-skeleton-bg: rgba(22, 33, 58, 0.4);
+  --sp-icon-skeleton-bg-end: rgba(22, 33, 58, 0.24);
+  --sp-search-surface-bg: rgba(22, 33, 58, 0.4);
+  --sp-search-surface-bg-hover: rgba(22, 33, 58, 0.7);
+  --sp-search-surface-blur: blur(20px) saturate(180%);
   --sp-search-surface-ink: #F3F6FA;
   --sp-search-surface-ink-muted: rgba(243, 246, 250, 0.62);
   --sp-search-surface-border: rgba(255, 255, 255, 0.18);
   --sp-search-surface-subtle: rgba(255, 255, 255, 0.10);
-  --sp-tabs-surface-bg: rgba(30, 37, 48, 0.4);
-  --sp-tabs-surface-bg-hover: rgba(30, 37, 48, 0.7);
-  --sp-tabs-surface-blur: blur(12px);
+  --sp-tabs-surface-bg: rgba(22, 33, 58, 0.4);
+  --sp-tabs-surface-bg-hover: rgba(22, 33, 58, 0.7);
+  --sp-tabs-surface-blur: blur(20px) saturate(180%);
   --sp-tabs-surface-border: rgba(255, 255, 255, 0.18);
   --sp-tabs-surface-ink: rgba(243, 246, 250, 0.76);
   --sp-tabs-surface-ink-hover: #F3F6FA;
@@ -527,20 +527,20 @@ body {
 
 .n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--tertiary):not(.n-button--quaternary):not(.n-button--ghost):not(.n-button--dashed):not(.n-button--text):not(.n-button--disabled):hover,
 .n-button.n-button--info-type:not(.n-button--secondary):not(.n-button--tertiary):not(.n-button--quaternary):not(.n-button--ghost):not(.n-button--dashed):not(.n-button--text):not(.n-button--disabled):hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(15, 118, 110, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(30, 64, 175, 0.26);
 }
 
 /* 暗色模式下 primary / info 次级按钮保持通透亮青字色与柔和青雾底 */
 .dark .n-button.n-button--secondary.n-button--primary-type,
 .dark .n-button.n-button--secondary.n-button--info-type {
-  --n-color: rgba(45, 212, 191, 0.14) !important;
-  --n-color-hover: rgba(45, 212, 191, 0.22) !important;
-  --n-color-pressed: rgba(45, 212, 191, 0.28) !important;
-  --n-color-focus: rgba(45, 212, 191, 0.22) !important;
-  --n-text-color: #2dd4bf !important;
-  --n-text-color-hover: #5eead4 !important;
-  --n-text-color-pressed: #2dd4bf !important;
-  --n-text-color-focus: #5eead4 !important;
+  --n-color: rgba(157, 191, 234, 0.14) !important;
+  --n-color-hover: rgba(157, 191, 234, 0.22) !important;
+  --n-color-pressed: rgba(157, 191, 234, 0.28) !important;
+  --n-color-focus: rgba(157, 191, 234, 0.22) !important;
+  --n-text-color: #9DBFEA !important;
+  --n-text-color-hover: #C3D7F5 !important;
+  --n-text-color-pressed: #9DBFEA !important;
+  --n-text-color-focus: #C3D7F5 !important;
 }
 
 /* 全站警示/危险实心按钮统一为低眩光沉稳暖红 + 瓷白文字（含所有警告弹窗确定按钮，亮暗双主题统一质感） */
@@ -1216,4 +1216,32 @@ a[href]:focus-visible,
     outline: 2px solid Highlight;
     outline-offset: 2px;
   }
+}
+
+/* ===== Apple 设计语言层（月夜黛蓝）：清晰/克制/深度、材质层级、连续边角、动效连续性 ===== */
+:root {
+  --sp-material-blur: blur(20px) saturate(180%);
+  --sp-hairline: color-mix(in srgb, var(--sp-border) 72%, transparent);
+  --sp-title-tracking: -0.02em;
+}
+h1, h2, h3 { letter-spacing: var(--sp-title-tracking); }
+.sp-login-card, .sp-modal-card, .sp-detail-card {
+  border-radius: var(--sp-ui-radius-lg);
+  -webkit-backdrop-filter: var(--sp-material-blur);
+  backdrop-filter: var(--sp-material-blur);
+}
+.item-card {
+  border-radius: var(--sp-ui-radius);
+  transition: transform var(--sp-dur-fast) var(--sp-ease), box-shadow var(--sp-dur-fast) var(--sp-ease);
+}
+@media (hover: hover) {
+  .item-card:hover { transform: translateY(-2px); }
+}
+.item-card:active { transform: scale(0.985); }
+.sp-nav-item, .sp-segmented-item, .sp-mode-tab {
+  transition: background-color var(--sp-dur-fast) var(--sp-ease), color var(--sp-dur-fast) var(--sp-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .item-card, .sp-nav-item, .sp-segmented-item, .sp-mode-tab { transition: none; }
+  .item-card:hover, .item-card:active { transform: none; }
 }

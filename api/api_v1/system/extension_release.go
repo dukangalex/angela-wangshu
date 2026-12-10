@@ -7,12 +7,12 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"strings"
-	"wangshu/api/api_v1/common/apiReturn"
-	"wangshu/global"
-	"wangshu/lib/cmn"
 	"sync"
 	"time"
+	"wangshu/api/api_v1/common/apiReturn"
+	"wangshu/global"
 
 	"github.com/gin-gonic/gin"
 )
@@ -253,7 +253,7 @@ func (a About) GetExtensionRelease(c *gin.Context) {
 	}
 	extensionReleaseCacheMu.RUnlock()
 
-	apiURL := strings.TrimSpace(cmn.GetenvFirst("WANGSHU_EXTENSION_RELEASES_URL", "ANGE_EXTENSION_RELEASES_URL"))
+	apiURL := strings.TrimSpace(os.Getenv("WANGSHU_EXTENSION_RELEASES_URL"))
 	if apiURL == "" {
 		apiURL = defaultExtensionReleasesAPIURL
 	}

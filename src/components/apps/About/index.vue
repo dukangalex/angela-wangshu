@@ -287,15 +287,7 @@ onUnmounted(() => {
     <div class="sp-about-hero">
       <div class="sp-about-logo-frame">
         <svg viewBox="0 0 512 512" width="68" height="68" fill="none" role="img" aria-label="望舒 Wangshu" class="sp-about-logo-img">
-          <defs>
-            <linearGradient id="wangshu-about-teal" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#14B8A6" />
-              <stop offset="48%" stop-color="#0F766E" />
-              <stop offset="100%" stop-color="#115E59" />
-            </linearGradient>
-          </defs>
-          <path d="M392 78Q404 116 442 128Q404 140 392 178Q380 140 342 128Q380 116 392 78Z" fill="#2DD4BF" />
-          <path d="M364.0 388.6A176 176 0 1 1 146.7 112.7A206 206 0 1 0 364.0 388.6Z" fill="url(#wangshu-about-teal)" />
+          <defs><linearGradient id="wangshu-about-helm" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5B84C4"/><stop offset="52%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#172554"/></linearGradient></defs><g stroke="url(#wangshu-about-helm)" stroke-width="30" stroke-linecap="round"><line x1="256" y1="256" x2="462.0" y2="256.0"/><circle cx="462.0" cy="256.0" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="401.7" y2="401.7"/><circle cx="401.7" cy="401.7" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="256.0" y2="462.0"/><circle cx="256.0" cy="462.0" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="110.3" y2="401.7"/><circle cx="110.3" cy="401.7" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="50.0" y2="256.0"/><circle cx="50.0" cy="256.0" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="110.3" y2="110.3"/><circle cx="110.3" cy="110.3" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="256.0" y2="50.0"/><circle cx="256.0" cy="50.0" r="27" fill="url(#wangshu-about-helm)" stroke="none"/><line x1="256" y1="256" x2="401.7" y2="110.3"/><circle cx="401.7" cy="110.3" r="27" fill="url(#wangshu-about-helm)" stroke="none"/></g><circle cx="256" cy="256" r="148" fill="none" stroke="url(#wangshu-about-helm)" stroke-width="36"/><circle cx="256" cy="256" r="41" fill="none" stroke="url(#wangshu-about-helm)" stroke-width="30"/>
         </svg>
       </div>
       <h2 class="sp-about-name">

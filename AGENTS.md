@@ -41,7 +41,7 @@ pnpm pack:zip         # 产物 wangshu-extension.zip 同步到 public/ 与 dist/
 - 运行时数据：`conf/`、`database/`、`uploads/`、`runtime/`；Docker 映射到 `/data`。`seed/` 是首次启动种子（数据库与预置素材），改动需谨慎。
 - 部署：`Dockerfile`、`docker-compose.yml`、`scripts/install-linux.sh`、`scripts/install-openwrt.sh`、`deploy/`（systemd 单元、OpenWrt ipk 与 LuCI）。
 - 发版：`.github/workflows/release.yml`（`v*` 标签，多架构二进制 + ipk + SHA256SUMS）、`extension-release.yml`（`ext-v*` 标签）、`docker-publish.yml`（ghcr 镜像）。版本号在 `assets/version`，更新日志写 `UPDATELOG.md`（`## vX.Y` 分节，Release 说明与站内更新提示都读它）。
-- 环境变量统一 `WANGSHU_*` 前缀（旧名 `ANGE_*` 兼容读取、新名优先，见 `lib/cmn` 的 `GetenvFirst`）。
+- 环境变量统一 `WANGSHU_*` 前缀。
 
 ## 改动纪律
 

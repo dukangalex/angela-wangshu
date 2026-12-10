@@ -221,8 +221,8 @@ const heroColorSwatches = [
   '#111827',
   '#4B5563',
   'rgba(17, 24, 39, 0.26)',
-  '#0F766E',
-  '#2DD4BF',
+  '#1E40AF',
+  '#9DBFEA',
   '#F59E0B',
   '#EF4444',
 ]

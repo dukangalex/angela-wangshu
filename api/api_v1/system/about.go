@@ -25,7 +25,7 @@ var macProductVersionRe = regexp.MustCompile(`(?s)<key>ProductVersion</key>\s*<s
 //   - 其他平台回退 runtime.GOOS（如 "darwin" / "windows"）
 func detectRuntimeEnv() string {
 	return detectRuntimeEnvWith(
-		cmn.GetenvFirst("WANGSHU_RUNTIME_ENV", "ANGE_RUNTIME_ENV"),
+		os.Getenv("WANGSHU_RUNTIME_ENV"),
 		global.ISDOCKER,
 		runtime.GOOS,
 		func(path string) bool {
@@ -93,7 +93,7 @@ func parseKVRelease(content string) map[string]string {
 
 func detectOSRelease(runtimeEnv string) string {
 	return detectOSReleaseWith(
-		cmn.GetenvFirst("WANGSHU_OS_RELEASE", "ANGE_OS_RELEASE"),
+		os.Getenv("WANGSHU_OS_RELEASE"),
 		runtimeEnv,
 		runtime.GOOS,
 		func(p string) string {

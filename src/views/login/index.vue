@@ -105,11 +105,11 @@ const loginInputThemeOverrides = computed<NonNullable<InputProps['themeOverrides
       colorFocus: '#0d0f14',
       textColor: '#f4f4f5',
       placeholderColor: '#636977',
-      caretColor: '#14b8a6',
+      caretColor: '#5B84C4',
       border: '1px solid rgba(255, 255, 255, 0.085)',
       borderHover: '1px solid rgba(255, 255, 255, 0.17)',
       borderFocus: '1px solid rgba(20, 184, 166, 0.72)',
-      boxShadowFocus: 'inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(15, 118, 110, 0.24)',
+      boxShadowFocus: 'inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(30, 64, 175, 0.24)',
       colorFocusError: '#282018',
       borderError: '1.5px solid #fb923c',
       borderHoverError: '1.5px solid #fb923c',
@@ -128,11 +128,11 @@ const loginInputThemeOverrides = computed<NonNullable<InputProps['themeOverrides
     colorFocus: '#ffffff',
     textColor: '#18181b',
     placeholderColor: '#94a3b8',
-    caretColor: '#0f766e',
+    caretColor: '#1E40AF',
     border: '1px solid #d8dee6',
     borderHover: '1px solid #bfc8d4',
-    borderFocus: '1px solid #0f766e',
-    boxShadowFocus: '0 0 0 3px rgba(15, 118, 110, 0.14)',
+    borderFocus: '1px solid #1E40AF',
+    boxShadowFocus: '0 0 0 3px rgba(30, 64, 175, 0.14)',
     colorFocusError: '#fff8f1',
     borderError: '1.5px solid #ea6a15',
     borderHoverError: '1.5px solid #ea6a15',
@@ -450,21 +450,7 @@ onMounted(() => {
       <div class="sp-login-brand">
         <div class="sp-login-mark" aria-hidden="true">
           <svg viewBox="0 0 512 512" width="46" height="46" fill="none" class="sp-login-logo-img">
-            <defs>
-              <linearGradient id="wangshu-login-teal" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" :stop-color="isDark ? '#2DD4BF' : '#14B8A6'" />
-                <stop offset="52%" stop-color="#0F766E" />
-                <stop offset="100%" stop-color="#115E59" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M392 78Q404 116 442 128Q404 140 392 178Q380 140 342 128Q380 116 392 78Z"
-              :fill="isDark ? '#5EEAD4' : '#14B8A6'"
-            />
-            <path
-              d="M364.0 388.6A176 176 0 1 1 146.7 112.7A206 206 0 1 0 364.0 388.6Z"
-              fill="url(#wangshu-login-teal)"
-            />
+            <defs><linearGradient id="wangshu-login-helm" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5B84C4"/><stop offset="52%" stop-color="#1E40AF"/><stop offset="100%" stop-color="#172554"/></linearGradient></defs><g stroke="url(#wangshu-login-helm)" stroke-width="30" stroke-linecap="round"><line x1="256" y1="256" x2="462.0" y2="256.0"/><circle cx="462.0" cy="256.0" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="401.7" y2="401.7"/><circle cx="401.7" cy="401.7" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="256.0" y2="462.0"/><circle cx="256.0" cy="462.0" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="110.3" y2="401.7"/><circle cx="110.3" cy="401.7" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="50.0" y2="256.0"/><circle cx="50.0" cy="256.0" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="110.3" y2="110.3"/><circle cx="110.3" cy="110.3" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="256.0" y2="50.0"/><circle cx="256.0" cy="50.0" r="27" fill="url(#wangshu-login-helm)" stroke="none"/><line x1="256" y1="256" x2="401.7" y2="110.3"/><circle cx="401.7" cy="110.3" r="27" fill="url(#wangshu-login-helm)" stroke="none"/></g><circle cx="256" cy="256" r="148" fill="none" stroke="url(#wangshu-login-helm)" stroke-width="36"/><circle cx="256" cy="256" r="41" fill="none" stroke="url(#wangshu-login-helm)" stroke-width="30"/>
           </svg>
         </div>
         <h1 class="sp-login-title">
@@ -674,7 +660,7 @@ onMounted(() => {
 
 <style scoped>
 .sp-login-page {
-  --sp-login-card-bg: #ffffff;
+  --sp-login-card-bg: rgba(251, 252, 254, 0.86);
   --sp-login-card-border: #d8dee6;
   --sp-login-divider: #eaedf2;
   --sp-login-title: #18181b;
@@ -685,8 +671,8 @@ onMounted(() => {
   --sp-login-autofill-bg: #ffffff;
   --sp-login-input-border: #d8dee6;
   --sp-login-input-border-hover: #bfc8d4;
-  --sp-login-input-border-focus: #0f766e;
-  --sp-login-input-ring: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  --sp-login-input-border-focus: #1E40AF;
+  --sp-login-input-ring: 0 0 0 3px rgba(30, 64, 175, 0.14);
   --sp-login-input-error-bg: #fff8f1;
   --sp-login-input-error-ring: 0 0 0 3px rgba(234, 106, 21, 0.20);
   --sp-login-input-text: #18181b;
@@ -695,7 +681,7 @@ onMounted(() => {
   --sp-login-pill-bg: rgba(15, 23, 42, 0.035);
   --sp-login-pill-bg-hover: rgba(15, 23, 42, 0.065);
   --sp-login-pill-border: rgba(15, 23, 42, 0.09);
-  --sp-login-pill-border-hover: rgba(15, 118, 110, 0.36);
+  --sp-login-pill-border-hover: rgba(30, 64, 175, 0.36);
   --sp-login-pill-text: #52525b;
   --sp-login-pill-text-hover: #18181b;
   --sp-login-footer: #71717a;
@@ -710,7 +696,7 @@ onMounted(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--sp-canvas, #e2e8f0);
+  background-color: var(--sp-canvas, #E4EAF4);
   color: var(--sp-login-title);
   box-sizing: border-box;
   overflow: hidden;
@@ -723,19 +709,19 @@ onMounted(() => {
 }
 
 .sp-login-page.is-dark {
-  --sp-login-card-bg: #1b222d;
+  --sp-login-card-bg: rgba(22, 33, 58, 0.82);
   --sp-login-card-border: rgba(255, 255, 255, 0.12);
   --sp-login-divider: rgba(255, 255, 255, 0.08);
   --sp-login-title: #f4f4f5;
   --sp-login-subtitle: #a1a1aa;
   --sp-login-label: #a1a1aa;
-  --sp-login-input-bg: #10141b;
-  --sp-login-input-bg-focus: #0c1016;
-  --sp-login-autofill-bg: #10141b;
+  --sp-login-input-bg: #0E1830;
+  --sp-login-input-bg-focus: #0B1428;
+  --sp-login-autofill-bg: #0E1830;
   --sp-login-input-border: rgba(255, 255, 255, 0.08);
   --sp-login-input-border-hover: rgba(255, 255, 255, 0.15);
   --sp-login-input-border-focus: rgba(20, 184, 166, 0.68);
-  --sp-login-input-ring: inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(15, 118, 110, 0.22);
+  --sp-login-input-ring: inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(30, 64, 175, 0.22);
   --sp-login-input-error-bg: #282018;
   --sp-login-input-error-ring: inset 0 1px 2px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(251, 146, 60, 0.26);
   --sp-login-input-text: #f4f4f5;
@@ -750,7 +736,7 @@ onMounted(() => {
   --sp-login-footer: #636977;
   --sp-login-link: #8f97a6;
 
-  background-color: var(--sp-canvas, #0a0d12);
+  background-color: var(--sp-canvas, #0A1120);
 }
 
 .sp-login-page.is-dark.is-wallpaper {
@@ -914,9 +900,9 @@ onMounted(() => {
   height: 44px;
   padding: 0 16px;
   border-radius: var(--sp-login-control-radius);
-  border: 1px solid rgba(15, 118, 110, 0.24);
-  background-color: rgba(15, 118, 110, 0.08);
-  color: #0f766e;
+  border: 1px solid rgba(30, 64, 175, 0.24);
+  background-color: rgba(30, 64, 175, 0.08);
+  color: #1E40AF;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -933,8 +919,8 @@ onMounted(() => {
 }
 
 .sp-login-public-btn:hover {
-  background-color: rgba(15, 118, 110, 0.14);
-  border-color: rgba(15, 118, 110, 0.42);
+  background-color: rgba(30, 64, 175, 0.14);
+  border-color: rgba(30, 64, 175, 0.42);
 }
 
 .sp-login-public-btn:active {
@@ -949,7 +935,7 @@ onMounted(() => {
 .sp-login-page.is-dark .sp-login-public-btn {
   border-color: rgba(20, 184, 166, 0.28);
   background-color: rgba(20, 184, 166, 0.11);
-  color: #2dd4bf;
+  color: #9DBFEA;
 }
 
 .sp-login-page.is-dark .sp-login-public-btn:hover {
@@ -1016,13 +1002,13 @@ onMounted(() => {
 }
 
 .sp-login-account-role.is-admin {
-  background-color: rgba(15, 118, 110, 0.16);
-  color: #0f766e;
+  background-color: rgba(30, 64, 175, 0.16);
+  color: #1E40AF;
 }
 
 .sp-login-page.is-dark .sp-login-account-role.is-admin {
-  background-color: rgba(45, 212, 191, 0.18);
-  color: #2dd4bf;
+  background-color: rgba(157, 191, 234, 0.18);
+  color: #9DBFEA;
 }
 
 .sp-login-or-divider {
@@ -1100,7 +1086,7 @@ onMounted(() => {
   --n-box-shadow-focus: var(--sp-login-input-ring);
   --n-text-color: var(--sp-login-input-text);
   --n-placeholder-color: var(--sp-login-input-placeholder);
-  --n-caret-color: #14b8a6;
+  --n-caret-color: #5B84C4;
   --n-icon-color: var(--sp-login-input-icon);
   --n-suffix-text-color: var(--sp-login-input-icon);
   --n-padding-left: 13px;

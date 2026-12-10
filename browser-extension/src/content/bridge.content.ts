@@ -100,7 +100,7 @@ function readLocalPanelRadius(): LocalRadiusSnapshot {
 }
 
 function isCandidateWangshuPage(): boolean {
-  if (document.querySelector('meta[name="ange-panel-app"]'))
+  if (document.querySelector('meta[name="wangshu-app"]'))
     return true
   if (document.getElementById('app') && readLegacyLocalAuth() !== null)
     return true

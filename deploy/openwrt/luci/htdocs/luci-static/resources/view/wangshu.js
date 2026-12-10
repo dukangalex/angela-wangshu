@@ -36,8 +36,8 @@ function buildPanelUrl(port) {
 
 function renderStatus(isRunning, port) {
 	var badgeStyle = isRunning
-		? 'display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;color:#0f766e;background:#ccfbf1;'
-		: 'display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;color:#64748b;background:#e2e8f0;';
+		? 'display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;color:#1E40AF;background:#ccfbf1;'
+		: 'display:inline-block;padding:2px 10px;border-radius:999px;font-weight:600;color:#64748b;background:#E4EAF4;';
 
 	var statusLabel = isRunning ? _('运行中 (端口 %s)').format(port) : _('未运行');
 	var openBtn = isRunning
