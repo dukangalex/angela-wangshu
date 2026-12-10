@@ -288,14 +288,14 @@ onUnmounted(() => {
       <div class="sp-about-logo-frame">
         <svg viewBox="0 0 512 512" width="68" height="68" fill="none" role="img" aria-label="望舒 Wangshu" class="sp-about-logo-img">
           <defs>
-            <linearGradient id="ange-about-teal" x1="256.35" y1="60" x2="463.55" y2="452" gradientUnits="userSpaceOnUse">
+            <linearGradient id="wangshu-about-teal" x1="110" y1="90" x2="420" y2="420" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#14B8A6" />
               <stop offset="48%" stop-color="#0F766E" />
               <stop offset="100%" stop-color="#115E59" />
             </linearGradient>
           </defs>
-          <path d="M188.03 80.16C193.35 67.84 205.39 60 218.83 60H254.11C264.75 60 272.03 70.64 268.11 80.44L135.67 430.72C130.77 443.6 118.45 452 104.59 452H70.99C51.39 452 38.37 431.56 46.63 413.64L188.03 80.16Z" fill="var(--sp-ink, #111827)" />
-          <path d="M286.59 71.76C290.09 64.62 297.37 60 305.35 60H316.27C329.71 60 341.89 67.84 347.21 80.16L466.07 412.52C473.63 431 460.19 452 440.17 452H217.15C198.59 452 183.55 436.96 183.55 418.4V396C183.55 377.44 198.59 362.4 217.15 362.4H344.27L261.39 156.88C258.59 150.02 258.87 142.18 261.95 135.46L286.59 71.76Z" fill="url(#ange-about-teal)" />
+          <path d="M392 78Q404 116 442 128Q404 140 392 178Q380 140 342 128Q380 116 392 78Z" fill="#2DD4BF" />
+          <path d="M364.0 388.6A176 176 0 1 1 146.7 112.7A206 206 0 1 0 364.0 388.6Z" fill="url(#wangshu-about-teal)" />
         </svg>
       </div>
       <h2 class="sp-about-name">
